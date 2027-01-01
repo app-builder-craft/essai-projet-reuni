@@ -98,7 +98,7 @@ func (s studio) reserver(ctx context.Context, a acteur, reference string) error 
 		INSERT INTO reservations (client, creneau, personne, date)
 		VALUES ($1, $2, $3, $4) RETURNING id`, a.client, reference, a.identifiant, maintenant).Scan(&id)
 	if err != nil {
-		return fmt.Errorf("insertion réservation : %w", err)
+		return fmt.Errorf("enregistrement réservation : %w", err)
 	}
 	if _, err := tx.ExecContext(ctx, `
 		INSERT INTO traces (reservation, client, creneau, personne, date)
