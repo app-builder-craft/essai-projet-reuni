@@ -33,7 +33,7 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 
 [libraries]
 divkit-compose = { module = "com.yandex.div:compose", version = "33.15.0" }
-coil-core = { module = "io.coil-kt.coil3:coil-core", version = "3.5.0-beta01" }
+coil-core = { module = "io.coil-kt.coil3:coil-core", version = "3.7.0" }
 splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "splashscreen" }
 lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "lifecycle" }
 lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
