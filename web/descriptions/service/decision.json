@@ -1,4 +1,4 @@
 {
-  "export_sha256": "8849a7d25bd6887660aa4261054ca55e175691c26fd269480dca6dc6f2dbcbfd",
-  "decision": "Exemple fictif. La réservation exige le droit /studio#reserver. Les lectures authentifiées sont limitées au client de la session."
+  "export_sha256": "da5dd40a86c36c177781a8c583b2550f5c292f38722c12efaed65fafdd26e69e",
+  "decision": "Exemple fictif. La réservation exige le droit /studio#reserver. Les lectures authentifiées sont limitées au client de la session. Le libellé facultatif dans la demande ne change ni la réservation ni sa réponse."
 }

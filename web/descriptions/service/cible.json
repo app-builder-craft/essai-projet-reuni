@@ -295,6 +295,30 @@
             "kind": "primitive",
             "name": "string"
           }
+        },
+        {
+          "description": "Libellé facultatif du scénario d’essai.",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Demande/properties/libelle",
+              "source_id": "studio"
+            },
+            {
+              "locator": "/basis",
+              "source_id": "adoption"
+            },
+            {
+              "locator": "/decision",
+              "source_id": "adoption"
+            }
+          ],
+          "name": "libelle",
+          "nullable": false,
+          "required": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
         }
       ],
       "id": "demande",
@@ -4546,7 +4570,7 @@
       "authority": "observational",
       "id": "studio",
       "kind": "openapi",
-      "sha256": "8849a7d25bd6887660aa4261054ca55e175691c26fd269480dca6dc6f2dbcbfd",
+      "sha256": "da5dd40a86c36c177781a8c583b2550f5c292f38722c12efaed65fafdd26e69e",
       "snapshot_uri": "descriptions/service/export.json",
       "status": "reference"
     },
@@ -4554,7 +4578,7 @@
       "authority": "declared",
       "id": "adoption",
       "kind": "manual",
-      "sha256": "f13bd778e104de1985d9aeae34d665c44a67c8f8c7e89dd05d52c16013e1ac30",
+      "sha256": "eb85f4e4171ff14d27eea13029fb300a422d173757a002e3b6e175bc537adaa6",
       "snapshot_uri": "descriptions/service/adoption.json",
       "status": "planned"
     }
