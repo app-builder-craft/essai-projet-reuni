@@ -41,8 +41,8 @@
     {
       "genre": "texts",
       "path": "descriptions/texts/shells/catalog.studio.json",
-      "sha256": "17b88d2d3351507a4266435904d06b32b9f9239217282eb3a62b63b124ceb529",
-      "bytes": 5118
+      "sha256": "c9d9d8a831329d64e4753ebc49cc8c19b970fedf1dd9c3aac2efd16ac3459d4b",
+      "bytes": 5307
     },
     {
       "genre": "texts",
@@ -269,8 +269,8 @@
     },
     {
       "path": "libs/studio-socle/src/i18n/texts.state.json",
-      "bytes": 3885,
-      "sha256": "3f79511c73493d7f46b9f71197e43c8f9c51af1a1b4a47d0fffbdbd430a77f24"
+      "bytes": 4017,
+      "sha256": "f0e7d0de1dde9e9892d7d64ff9ac2da69b41d2b53824913dcacae53acf7bc890"
     },
     {
       "path": "libs/studio-socle/src/index.ts",
@@ -343,12 +343,233 @@
       "sha256": "c48ecdcae1097eb3dc486d4aad297c0f127b0736d3217e7e7f327fbdf8b115de"
     }
   ],
-  "tree_sha256": "ed832ebadf64dc1dcfc3dafe0f20ff87cdfef9e493a7b98dc9b4363f7daf47bf",
+  "tree_sha256": "f98cc101fd7f93f2970fcce15cc8b0b482e343062e8c7f2e03e24ef2663d3666",
   "ownership": {
-    "schema_version": "1.0.0",
+    "schema_version": "1.2.0",
     "workspace_id": "1ded75f544d36d553f2f554aa03fe2e302d94bb8fe6bd33e4d7a7de44d4f95a3",
     "shell_tree_sha256": "ed832ebadf64dc1dcfc3dafe0f20ff87cdfef9e493a7b98dc9b4363f7daf47bf",
-    "publications": [],
-    "seal_sha256": "9acc0f264dea1128fc354b38d2d5e813033e3b814cb7123b794732bbe3a95a2f"
+    "publications": [
+      {
+        "plan_id": "b6681bd6558f373cd4b94a34c5b836dd69b6b9e9802e50ad06bd5bb1431cf29f",
+        "tool": "update-app",
+        "sources_before": [
+          {
+            "genre": "design",
+            "path": "descriptions/design/project-brief.md",
+            "sha256": "54961fa5fb32785e111657bec95dc0d6cbc4f235b7bc64f6d758963fca49d4dc",
+            "bytes": 971
+          },
+          {
+            "genre": "contract",
+            "path": "descriptions/service/adoption.json",
+            "sha256": "f13bd778e104de1985d9aeae34d665c44a67c8f8c7e89dd05d52c16013e1ac30",
+            "bytes": 744
+          },
+          {
+            "genre": "contract",
+            "path": "descriptions/service/cible.json",
+            "sha256": "1568fa92095b7dd341dc771f58201155660afdfb26288f96e7a95e5443aee0d8",
+            "bytes": 126997
+          },
+          {
+            "genre": "contract",
+            "path": "descriptions/service/export.json",
+            "sha256": "8849a7d25bd6887660aa4261054ca55e175691c26fd269480dca6dc6f2dbcbfd",
+            "bytes": 18679
+          },
+          {
+            "genre": "design",
+            "path": "descriptions/studio.design.json",
+            "sha256": "59f8835bd427fc63e3d8943be9c4c717aa654783faefd30146a0691d01982297",
+            "bytes": 3232
+          },
+          {
+            "genre": "texts",
+            "path": "descriptions/texts/shells/catalog.studio.json",
+            "sha256": "17b88d2d3351507a4266435904d06b32b9f9239217282eb3a62b63b124ceb529",
+            "bytes": 5118
+          },
+          {
+            "genre": "texts",
+            "path": "descriptions/texts/shells/glossary.json",
+            "sha256": "1e6740bb2bd8a957a1d5dda9a438c74dc4c60ad2f7829ac764e1ae4c02f882e9",
+            "bytes": 93
+          },
+          {
+            "genre": "theme",
+            "path": "descriptions/theme/observatory/base.tokens.json",
+            "sha256": "97c571c5f700c31abaf75232fa54c04cafffa730eedef58227641af91190aa9a",
+            "bytes": 10666
+          },
+          {
+            "genre": "theme",
+            "path": "descriptions/theme/observatory/dark.tokens.json",
+            "sha256": "92b3089a6e60ae733297d935f43083a1b459a1e54bf255adf8658267e4f5d84e",
+            "bytes": 13583
+          },
+          {
+            "genre": "theme",
+            "path": "descriptions/theme/observatory/light.tokens.json",
+            "sha256": "7e905c1797a60693a96d8475e19255dbf60085cbb8215488656c7897f6d48892",
+            "bytes": 13251
+          },
+          {
+            "genre": "theme",
+            "path": "descriptions/theme/observatory/theme.resolver.json",
+            "sha256": "71c5045947a42406650e5a20bbc5e6f756bd29046726b6d2f479e0ca567c2b9d",
+            "bytes": 638
+          }
+        ],
+        "sources_after": [
+          {
+            "genre": "design",
+            "path": "descriptions/design/project-brief.md",
+            "sha256": "54961fa5fb32785e111657bec95dc0d6cbc4f235b7bc64f6d758963fca49d4dc",
+            "bytes": 971
+          },
+          {
+            "genre": "contract",
+            "path": "descriptions/service/adoption.json",
+            "sha256": "f13bd778e104de1985d9aeae34d665c44a67c8f8c7e89dd05d52c16013e1ac30",
+            "bytes": 744
+          },
+          {
+            "genre": "contract",
+            "path": "descriptions/service/cible.json",
+            "sha256": "1568fa92095b7dd341dc771f58201155660afdfb26288f96e7a95e5443aee0d8",
+            "bytes": 126997
+          },
+          {
+            "genre": "contract",
+            "path": "descriptions/service/export.json",
+            "sha256": "8849a7d25bd6887660aa4261054ca55e175691c26fd269480dca6dc6f2dbcbfd",
+            "bytes": 18679
+          },
+          {
+            "genre": "design",
+            "path": "descriptions/studio.design.json",
+            "sha256": "59f8835bd427fc63e3d8943be9c4c717aa654783faefd30146a0691d01982297",
+            "bytes": 3232
+          },
+          {
+            "genre": "texts",
+            "path": "descriptions/texts/shells/catalog.studio.json",
+            "sha256": "c9d9d8a831329d64e4753ebc49cc8c19b970fedf1dd9c3aac2efd16ac3459d4b",
+            "bytes": 5307
+          },
+          {
+            "genre": "texts",
+            "path": "descriptions/texts/shells/glossary.json",
+            "sha256": "1e6740bb2bd8a957a1d5dda9a438c74dc4c60ad2f7829ac764e1ae4c02f882e9",
+            "bytes": 93
+          },
+          {
+            "genre": "theme",
+            "path": "descriptions/theme/observatory/base.tokens.json",
+            "sha256": "97c571c5f700c31abaf75232fa54c04cafffa730eedef58227641af91190aa9a",
+            "bytes": 10666
+          },
+          {
+            "genre": "theme",
+            "path": "descriptions/theme/observatory/dark.tokens.json",
+            "sha256": "92b3089a6e60ae733297d935f43083a1b459a1e54bf255adf8658267e4f5d84e",
+            "bytes": 13583
+          },
+          {
+            "genre": "theme",
+            "path": "descriptions/theme/observatory/light.tokens.json",
+            "sha256": "7e905c1797a60693a96d8475e19255dbf60085cbb8215488656c7897f6d48892",
+            "bytes": 13251
+          },
+          {
+            "genre": "theme",
+            "path": "descriptions/theme/observatory/theme.resolver.json",
+            "sha256": "71c5045947a42406650e5a20bbc5e6f756bd29046726b6d2f479e0ca567c2b9d",
+            "bytes": 638
+          }
+        ],
+        "files": [
+          {
+            "path": "libs/studio-socle/src/i18n/texts.state.json",
+            "change": "replaced",
+            "sha256": "f0e7d0de1dde9e9892d7d64ff9ac2da69b41d2b53824913dcacae53acf7bc890",
+            "bytes": 4017,
+            "before": {
+              "sha256": "3f79511c73493d7f46b9f71197e43c8f9c51af1a1b4a47d0fffbdbd430a77f24",
+              "bytes": 3885
+            }
+          }
+        ]
+      }
+    ],
+    "seal_sha256": "c819622350c5793a8092f8b57577438bcc27101877e0b3037b26ce35f29e6e98",
+    "shell_sources": [
+      {
+        "genre": "design",
+        "path": "descriptions/design/project-brief.md",
+        "sha256": "54961fa5fb32785e111657bec95dc0d6cbc4f235b7bc64f6d758963fca49d4dc",
+        "bytes": 971
+      },
+      {
+        "genre": "contract",
+        "path": "descriptions/service/adoption.json",
+        "sha256": "f13bd778e104de1985d9aeae34d665c44a67c8f8c7e89dd05d52c16013e1ac30",
+        "bytes": 744
+      },
+      {
+        "genre": "contract",
+        "path": "descriptions/service/cible.json",
+        "sha256": "1568fa92095b7dd341dc771f58201155660afdfb26288f96e7a95e5443aee0d8",
+        "bytes": 126997
+      },
+      {
+        "genre": "contract",
+        "path": "descriptions/service/export.json",
+        "sha256": "8849a7d25bd6887660aa4261054ca55e175691c26fd269480dca6dc6f2dbcbfd",
+        "bytes": 18679
+      },
+      {
+        "genre": "design",
+        "path": "descriptions/studio.design.json",
+        "sha256": "59f8835bd427fc63e3d8943be9c4c717aa654783faefd30146a0691d01982297",
+        "bytes": 3232
+      },
+      {
+        "genre": "texts",
+        "path": "descriptions/texts/shells/catalog.studio.json",
+        "sha256": "17b88d2d3351507a4266435904d06b32b9f9239217282eb3a62b63b124ceb529",
+        "bytes": 5118
+      },
+      {
+        "genre": "texts",
+        "path": "descriptions/texts/shells/glossary.json",
+        "sha256": "1e6740bb2bd8a957a1d5dda9a438c74dc4c60ad2f7829ac764e1ae4c02f882e9",
+        "bytes": 93
+      },
+      {
+        "genre": "theme",
+        "path": "descriptions/theme/observatory/base.tokens.json",
+        "sha256": "97c571c5f700c31abaf75232fa54c04cafffa730eedef58227641af91190aa9a",
+        "bytes": 10666
+      },
+      {
+        "genre": "theme",
+        "path": "descriptions/theme/observatory/dark.tokens.json",
+        "sha256": "92b3089a6e60ae733297d935f43083a1b459a1e54bf255adf8658267e4f5d84e",
+        "bytes": 13583
+      },
+      {
+        "genre": "theme",
+        "path": "descriptions/theme/observatory/light.tokens.json",
+        "sha256": "7e905c1797a60693a96d8475e19255dbf60085cbb8215488656c7897f6d48892",
+        "bytes": 13251
+      },
+      {
+        "genre": "theme",
+        "path": "descriptions/theme/observatory/theme.resolver.json",
+        "sha256": "71c5045947a42406650e5a20bbc5e6f756bd29046726b6d2f479e0ca567c2b9d",
+        "bytes": 638
+      }
+    ]
   }
 }
