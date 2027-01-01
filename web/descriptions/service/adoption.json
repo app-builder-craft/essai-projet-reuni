@@ -14,10 +14,10 @@
   },
   "basis": {
     "snapshot_uri": "descriptions/service/reference.json",
-    "sha256": "11eda2262f46a66449be7922bdb97619884c11162da8603745f300d350015b92"
+    "sha256": "b869b65160a6f2610172b89134bd43f42ab8f0025a4127ec7967d33bf2a259fc"
   },
   "decision": {
     "snapshot_uri": "descriptions/service/decision.json",
-    "sha256": "110ba5d4940700c7820e7c1f3fa89b5192245f61686952cbc807e50947688cff"
+    "sha256": "653418661b4006d0b351ed11b5a9bce3ca15f7d09ec5f07f35b385fe5e50344e"
   }
 }

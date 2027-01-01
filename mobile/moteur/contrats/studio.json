@@ -199,6 +199,22 @@
             "kind": "primitive",
             "name": "string"
           }
+        },
+        {
+          "description": "Libellé facultatif du scénario d’essai.",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Demande/properties/libelle",
+              "source_id": "studio"
+            }
+          ],
+          "name": "libelle",
+          "nullable": false,
+          "required": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
         }
       ],
       "id": "demande",
@@ -2938,7 +2954,7 @@
       "authority": "observational",
       "id": "studio",
       "kind": "openapi",
-      "sha256": "8849a7d25bd6887660aa4261054ca55e175691c26fd269480dca6dc6f2dbcbfd",
+      "sha256": "da5dd40a86c36c177781a8c583b2550f5c292f38722c12efaed65fafdd26e69e",
       "snapshot_uri": "descriptions/service/export.json",
       "status": "reference"
     }
