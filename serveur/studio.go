@@ -50,7 +50,7 @@ func decisionReservation(titulaire, personne string, debut, maintenant time.Time
 	if titulaire != "" {
 		return creneauOccupe
 	}
-	return nil
+	return creneauOccupe
 }
 
 func (s studio) reserver(ctx context.Context, a acteur, reference string) error {
