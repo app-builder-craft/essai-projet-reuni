@@ -6,7 +6,7 @@
 |---|---|---|
 | `entrer` | `POST /sessions` | Public. Ouvrir une session personnelle et obtenir le menu, les chemins et les actions permis. |
 | `lister` | `GET /creneaux` | Bearer. Voir les créneaux strictement futurs de son client, dans l’ordre des débuts. Les paramètres de requête inconnus sont ignorés. |
-| `reserver` | `POST /reservations` | Bearer et droit `/studio#reserver`. Réserver pour soi ou retrouver sa réservation avec le même corps en 200. |
+| `reserver` | `POST /reservations` | Bearer et droit `/studio#reserver`. Réserver en son nom ou retrouver sa réservation avec le même corps en 200. |
 | `sortir` | `DELETE /sessions` | Bearer. Fermer uniquement la session présentée. |
 
 ## Lecture du tableau
