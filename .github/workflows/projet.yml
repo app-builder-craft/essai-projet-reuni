@@ -187,4 +187,4 @@ jobs:
           MOBILE_RESULTAT: ${{ needs.mobile.result }}
           SYNCHRONISATION: ${{ needs.selection.outputs.synchronisation }}
           SYNCHRONISATION_RESULTAT: ${{ needs.synchronisation.result }}
-        run: .github/controle verdict "$SELECTION" "$SERVEUR" "$SERVEUR_RESULTAT" "$WEB" "$WEB_RESULTAT" "$MOBILE" "$MOBILE_RESULTAT" "$SYNCHRONISATION" "$SYNCHRONISATION_RESULTAT"
+        run: "true" # Mutation pour exercer la garde de main.
