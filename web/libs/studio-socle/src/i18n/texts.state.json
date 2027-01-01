@@ -110,5 +110,9 @@
   "socle.spacing.label": {
     "source": "f3da1558c6bf31f5622fe9026bbe816153d8ad4462b04e40db5ae7cda97350c0",
     "translations": {}
+  },
+  "studio.accueil": {
+    "source": "0727c5df41505373f110f775e9702322e5ec27df7d83ad066a428115cacf7e47",
+    "translations": {}
   }
 }

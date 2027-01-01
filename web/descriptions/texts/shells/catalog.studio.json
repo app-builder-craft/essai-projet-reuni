@@ -171,6 +171,12 @@
       "source": "Espacement",
       "origin": "socle",
       "translations": {}
+    },
+    "studio.accueil": {
+      "description": "Présentation de l’accueil",
+      "source": "Créneaux et réservations du studio",
+      "origin": "code",
+      "translations": {}
     }
   }
 }
