@@ -1,0 +1,114 @@
+{
+  "app.title": {
+    "source": "deb039642e870d38e0cb6f8bdeaf2b4a73b76eec5c6f86288e26fd81058f94d4",
+    "translations": {}
+  },
+  "page_1111111111111111.route-title": {
+    "source": "deb039642e870d38e0cb6f8bdeaf2b4a73b76eec5c6f86288e26fd81058f94d4",
+    "translations": {}
+  },
+  "page_1111111111111111.title": {
+    "source": "deb039642e870d38e0cb6f8bdeaf2b4a73b76eec5c6f86288e26fd81058f94d4",
+    "translations": {}
+  },
+  "socle.access.denied.body": {
+    "source": "ec527e93ae8016edcb9c6b2cb5e1c1d780a4ce47881816a3959a993fd90bd338",
+    "translations": {}
+  },
+  "socle.access.denied.title": {
+    "source": "58b8bf7de679c65bc7ceb9e791a099e0bfaf9109a9a598d9628784c30c62c6f9",
+    "translations": {}
+  },
+  "socle.boot.failed": {
+    "source": "e4c98597510053c08541c705be570fb7ce14051f1eb5c02299c67cc36fd2b1b7",
+    "translations": {}
+  },
+  "socle.color-scheme.dark": {
+    "source": "9a3477edfb6a2894fb4120909bed830f86c85bed24007eeecc68b1d950a21366",
+    "translations": {}
+  },
+  "socle.color-scheme.label": {
+    "source": "8c2b9f2d48b6f23df829a782320e861c27e267da9fca4077531a13cd4ebc77e9",
+    "translations": {}
+  },
+  "socle.color-scheme.light": {
+    "source": "addc12a8f8096d53e7de0190d15565293b4791fab8e059da261736dda00237e7",
+    "translations": {}
+  },
+  "socle.color-scheme.system": {
+    "source": "89bd8db002892255b5b53ef1b23a57d6dadbd172758a338e60c4bee242d9ac32",
+    "translations": {}
+  },
+  "socle.display.label": {
+    "source": "18b23488e96631a879bc81cb8cbf6e4eb4600b024e7c3f076bacf80859770a1f",
+    "translations": {}
+  },
+  "socle.document.title": {
+    "source": "deb039642e870d38e0cb6f8bdeaf2b4a73b76eec5c6f86288e26fd81058f94d4",
+    "translations": {}
+  },
+  "socle.error.establish": {
+    "source": "4321f6d32662c3779a649dddecb5808ffb121664600ef19d2e7c6ebb57bf72a0",
+    "translations": {}
+  },
+  "socle.error.pending": {
+    "source": "e6977b1b1d6018497065129d7edfa9327aa20b5d74fdd0983f9b1ebc53868797",
+    "translations": {}
+  },
+  "socle.error.read": {
+    "source": "48dffa04c561d95a4a1400ac2fa66f798ce788e92d341bdd19947937657393fd",
+    "translations": {}
+  },
+  "socle.error.request": {
+    "source": "073e9642a6ceac831f3bbb8c5cde608a29c8ad18b13f6bf04b7096249fa75f6a",
+    "translations": {}
+  },
+  "socle.error.session": {
+    "source": "efa4091b3e9d278b8fefeefb011ef5132492c133f4ee35088141355a9d74f260",
+    "translations": {}
+  },
+  "socle.language.label": {
+    "source": "5f6baab4dbe152fc766bb04ed09724a86f6c3651f3d966d25a786ac43cae45a9",
+    "translations": {}
+  },
+  "socle.navigation.label": {
+    "source": "4ea15f9a0d372b3ed7cc35513369d10b4bfb004b2c3982728cc93f12e02a5da7",
+    "translations": {}
+  },
+  "socle.navigation.open": {
+    "source": "3db65f8c2a7d1861b4bca37da3adec5aa7905931eb6faddbc595a35f75e6ca40",
+    "translations": {}
+  },
+  "socle.navigation.skip": {
+    "source": "4d1606f6a962dfc53c7cb3ca73f26ebf99381939d14662b9166205a5b1d3dbbe",
+    "translations": {}
+  },
+  "socle.noscript": {
+    "source": "63e595508d32bc7e2b745de0e406cfbda9e310af74146a1aa53faae81227a2d7",
+    "translations": {}
+  },
+  "socle.page.failed": {
+    "source": "61ba342e23a59143088c66d0d1c206fd228999795e1850a0dabbcdd4c449eaca",
+    "translations": {}
+  },
+  "socle.page.pending": {
+    "source": "2e83067a4c0e7b472976e0bd1dfe6c9ed06b1910e61055525d8062c173ccda15",
+    "translations": {}
+  },
+  "socle.page.retry": {
+    "source": "af273d956b5bec8dce62f9ad74dd744ded027486ea69dbb724e246fa9aabe692",
+    "translations": {}
+  },
+  "socle.spacing.comfortable": {
+    "source": "a9ce2d14bd1a9c7005982ce82107aa80d8349dac1adb1c8b9398c9be30502a67",
+    "translations": {}
+  },
+  "socle.spacing.compact": {
+    "source": "99452646e34b69704c9134a093d5ce5af823cc6d4ed3566fe8ad3ba1555057ae",
+    "translations": {}
+  },
+  "socle.spacing.label": {
+    "source": "f3da1558c6bf31f5622fe9026bbe816153d8ad4462b04e40db5ae7cda97350c0",
+    "translations": {}
+  }
+}

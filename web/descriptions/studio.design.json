@@ -1,0 +1,129 @@
+{
+  "audiences": [
+    {
+      "description": "Resident or passer-by.",
+      "evidence": [
+        {
+          "locator": "validated-project-sheet",
+          "source_id": "sample-app-brief"
+        }
+      ],
+      "id": "citizen",
+      "title": "Citizen"
+    }
+  ],
+  "backend_contracts": [
+    {
+      "id": "studio",
+      "role": "target",
+      "snapshot_uri": "descriptions/service/cible.json"
+    }
+  ],
+  "design": {
+    "description": "Accueil du Studio des lucioles, exemple fictif.",
+    "evidence": [
+      {
+        "locator": "validated-project-sheet",
+        "source_id": "sample-app-brief"
+      }
+    ],
+    "id": "sample-app",
+    "primary_outcome": "Retrouver le studio depuis le site ou l’application Android.",
+    "problem": "Les membres veulent consulter les créneaux du studio et en réserver un.",
+    "status": "approved",
+    "title": "Studio des lucioles",
+    "version": "1.0.0"
+  },
+  "experiences": [
+    {
+      "audience_ids": [
+        "citizen"
+      ],
+      "channel": "web",
+      "description": "Installable citizen web application.",
+      "entry_page_id": "page_1111111111111111",
+      "evidence": [
+        {
+          "locator": "validated-project-sheet",
+          "source_id": "sample-app-brief"
+        }
+      ],
+      "id": "citizen-web",
+      "offline_policy": "none",
+      "page_ids": [
+        "page_1111111111111111"
+      ],
+      "title": "Accueil"
+    }
+  ],
+  "kind": "application-design",
+  "pages": [
+    {
+      "access": {
+        "mode": "public",
+        "permissions": []
+      },
+      "actions": [],
+      "controls": [],
+      "data_bindings": [],
+      "evidence": [
+        {
+          "locator": "validated-project-sheet",
+          "source_id": "sample-app-brief"
+        }
+      ],
+      "experience_ids": [
+        "citizen-web"
+      ],
+      "id": "page_1111111111111111",
+      "initial_state_id": "ready",
+      "loads": [],
+      "path": "/",
+      "purpose": "Présenter le studio.",
+      "regions": [
+        {
+          "accessible_name": "Welcome content",
+          "elements": [
+            {
+              "accessible_name": "Studio des lucioles",
+              "action_ids": [],
+              "content": "Studio des lucioles",
+              "control_ids": [],
+              "data_binding_ids": [],
+              "id": "welcome-heading",
+              "kind": "heading"
+            }
+          ],
+          "id": "main",
+          "role": "main"
+        }
+      ],
+      "states": [
+        {
+          "announcement": "Sample App is ready.",
+          "description": "Landing content is visible.",
+          "id": "ready",
+          "kind": "ready"
+        }
+      ],
+      "title": "Studio des lucioles"
+    }
+  ],
+  "schema_version": "1.4.0",
+  "sources": [
+    {
+      "id": "sample-app-brief",
+      "kind": "project-brief",
+      "sha256": "54961fa5fb32785e111657bec95dc0d6cbc4f235b7bc64f6d758963fca49d4dc",
+      "snapshot_uri": "descriptions/design/project-brief.md"
+    }
+  ],
+  "texts": {
+    "catalog_uri": "descriptions/texts/shells/catalog.json",
+    "glossary_uri": "descriptions/texts/shells/glossary.json"
+  },
+  "theme": {
+    "resolver_uri": "descriptions/theme/observatory/theme.resolver.json"
+  },
+  "unknowns": []
+}

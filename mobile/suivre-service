@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""Comparer ou remplacer le contrat déjà lu d'un service de cette coque."""
+
+import argparse
+from collections import Counter, defaultdict
+import json
+import os
+from pathlib import Path
+import re
+from stat import S_IMODE
+import tempfile
+import unicodedata
+
+
+PERTE, RUPTURE, SENS, NOUVEAU = range(4)
+TITRES = ("À examiner d’abord", "Ruptures de contrat", "Comportement à revoir", "Nouveautés")
+ABSENT = object()
+DOCUMENTATION = {"description", "title", "summary", "evidence", "tags", "examples", "example"}
+CLES_LISTES = {
+    "fields": ("name",), "parameters": ("in", "name"), "responses": ("status",),
+}
+ENSEMBLES = {"allowed_values", "permissions", "security_scheme_ids", "media_types"}
+LIBELLES = {
+    "access": "accès", "body": "corps", "fields": "champ", "parameters": "paramètre",
+    "request": "requête", "responses": "réponse HTTP", "allowed_values": "valeurs",
+    "nullable": "accepte null", "required": "obligatoire", "base_urls": "adresses",
+    "method": "méthode", "path": "chemin", "mode": "mode",
+}
+
+
+def indexer(objets, *cles):
+    index = {}
+    for objet in objets:
+        cle = " ".join(str(objet[nom]) for nom in cles)
+        if cle in index:
+            raise ValueError(f"Identifiant en double : {cle}")
+        index[cle] = objet
+    return index
+
+
+def normaliser(valeur, cle=""):
+    if isinstance(valeur, dict):
+        return {
+            k: v if k in {"default", "const"} else normaliser(v, k)
+            for k, v in valeur.items()
+            if k not in DOCUMENTATION
+        }
+    if isinstance(valeur, list):
+        if cle in CLES_LISTES:
+            cles = CLES_LISTES[cle]
+            return {
+                nom: normaliser({k: v for k, v in item.items() if k not in cles})
+                for nom, item in indexer(valeur, *cles).items()
+            }
+        if cle in ENSEMBLES:
+            return sorted(valeur, key=afficher)
+        return [normaliser(v) for v in valeur]
+    return valeur
+
+
+def objet_metier(objet, *autres):
+    return normaliser({k: v for k, v in objet.items() if k not in {"id", "status", *autres}})
+
+
+def modele_metier(modele):
+    objet = objet_metier(modele)
+    # Le moteur détermine les compositions des modèles à partir de ces marqueurs.
+    formes = sorted({
+        forme for preuve in modele.get("evidence", [])
+        for forme in re.findall(r"/(oneOf|anyOf|allOf)/", preuve.get("locator", ""))
+    })
+    if formes:
+        objet["composition"] = formes
+    return objet
+
+
+def afficher(valeur):
+    if valeur is ABSENT:
+        return "absent"
+    if valeur is True:
+        return "oui"
+    if valeur is False:
+        return "non"
+    return json.dumps(valeur, ensure_ascii=False, sort_keys=True)
+
+
+def ecarts(avant, apres, chemin=()):
+    if isinstance(avant, dict) and isinstance(apres, dict):
+        if chemin and chemin[-1] in {"fields", "parameters"}:
+            communs = avant.keys() & apres.keys()
+            ordre_avant = [nom for nom in avant if nom in communs]
+            ordre_apres = [nom for nom in apres if nom in communs]
+            if ordre_avant != ordre_apres:
+                # Le moteur conserve cet ordre dans les arguments Kotlin.
+                yield (*chemin, "ordre des arguments"), ordre_avant, ordre_apres
+        for cle in sorted(avant.keys() | apres.keys()):
+            yield from ecarts(avant.get(cle, ABSENT), apres.get(cle, ABSENT), (*chemin, cle))
+    elif afficher(avant) != afficher(apres):
+        yield chemin, avant, apres
+
+
+def texte_chemin(chemin):
+    return " / ".join(LIBELLES.get(cle, cle) for cle in chemin)
+
+
+def decrire(chemin, avant, apres, direction):
+    cle = chemin[-1]
+    nom = texte_chemin(chemin)
+    if cle == "permissions":
+        avant = [] if avant is ABSENT else avant
+        apres = [] if apres is ABSENT else apres
+        retires = sorted(set(avant) - set(apres))
+        ajoutes = sorted(set(apres) - set(avant))
+        parties = []
+        if retires:
+            parties.append("droit retiré " + ", ".join(retires))
+        if ajoutes:
+            parties.append("droit requis " + ", ".join(ajoutes))
+        return (PERTE if retires else SENS), " · ".join(parties)
+
+    if cle == "allowed_values":
+        if isinstance(avant, list) and isinstance(apres, list):
+            anciennes = {afficher(v) for v in avant}
+            nouvelles = {afficher(v) for v in apres}
+            ajoutees = [v for v in apres if afficher(v) not in anciennes]
+            retirees = [v for v in avant if afficher(v) not in nouvelles]
+            if ajoutees and not retirees:
+                return SENS, f"{nom} — ajout {afficher(ajoutees)}"
+            if retirees and not ajoutees:
+                niveau = RUPTURE if direction == "requête" else SENS
+                return niveau, f"{nom} — retrait {afficher(retirees)}"
+
+    if cle == "required":
+        if avant is True and apres is False:
+            return SENS, f"{texte_chemin(chemin[:-1])} peut être absent"
+        if avant is False and apres is True:
+            return (RUPTURE if direction == "requête" else SENS), f"{texte_chemin(chemin[:-1])} devient obligatoire"
+
+    if len(chemin) > 1 and chemin[-2] == "responses" and (avant is ABSENT or apres is ABSENT):
+        reponse = apres if avant is ABSENT else avant
+        genre = "succès" if reponse.get("outcome") == "success" else "refus"
+        action = "ajouté" if avant is ABSENT else "retiré"
+        return SENS, f"HTTP {cle} — {genre} {action}"
+
+    if avant is ABSENT and isinstance(apres, dict) and "required" in apres:
+        if apres["required"] and direction == "requête":
+            return RUPTURE, f"{nom} obligatoire ajouté"
+        return NOUVEAU, f"{nom} ajouté — {afficher(apres)}"
+    if apres is ABSENT and len(chemin) > 1 and chemin[-2] in {"parameters", "fields"}:
+        return RUPTURE, f"{nom} retiré"
+    if "type" in chemin or cle in {"model_id", "kind", "items", "composition"}:
+        niveau = RUPTURE
+    else:
+        niveau = SENS
+    if avant is ABSENT:
+        return niveau, f"{nom} ajouté — {afficher(apres)}"
+    if apres is ABSENT:
+        return niveau, f"{nom} retiré — {afficher(avant)}"
+    return niveau, f"{nom} — {afficher(avant)} → {afficher(apres)}"
+
+
+def objets(valeur):
+    if isinstance(valeur, dict):
+        yield valeur
+        for enfant in valeur.values():
+            yield from objets(enfant)
+    elif isinstance(valeur, list):
+        for enfant in valeur:
+            yield from objets(enfant)
+
+
+class Contrat:
+    def __init__(self, donnees):
+        if donnees.get("kind") != "backend-contract" or donnees.get("schema_version") not in {
+            "1.0.0", "1.1.0", "1.2.0",
+        }:
+            raise ValueError("Contrat backend lu attendu (schéma 1.0 à 1.2).")
+        self.id = donnees["contract"]["id"]
+        self.operations = indexer(donnees["operations"], "id")
+        self.modeles = {k: modele_metier(v) for k, v in indexer(donnees["models"], "id").items()}
+        self.securites = {k: objet_metier(v) for k, v in indexer(donnees["security_schemes"], "id").items()}
+        self.service, = donnees["services"]
+        self.adresse = objet_metier(self.service)
+        self.exclusions = {}
+        for preuve in self.service.get("evidence", []):
+            loc = preuve.get("locator", "")
+            if loc.startswith("x-atelier-reading "):
+                lecture = json.loads(loc.removeprefix("x-atelier-reading "))
+                self.exclusions.update((x["operation"], x["reason"]) for x in lecture.get("excluded", []))
+
+    def modeles_de(self, contenu):
+        vus = set()
+        reste = [objet["model_id"] for objet in objets(contenu) if "model_id" in objet]
+        while reste:
+            identifiant = reste.pop()
+            if identifiant not in vus:
+                vus.add(identifiant)
+                reste.extend(
+                    objet["model_id"] for objet in objets(self.modeles.get(identifiant, {}))
+                    if "model_id" in objet
+                )
+        return vus
+
+
+def route(operation):
+    return f"{operation['method']} {operation['path']}"
+
+
+def apparier(avant, apres):
+    anciens = avant.keys() - apres.keys()
+    nouveaux = apres.keys() - avant.keys()
+    restants = defaultdict(list)
+    for nom in sorted(nouveaux):
+        restants[route(apres[nom])].append(nom)
+    trajets = Counter(route(avant[nom]) for nom in anciens)
+    for nom in sorted(avant):
+        if nom in apres:
+            yield nom, nom
+            continue
+        trajet = route(avant[nom])
+        candidats = restants[trajet]
+        if len(candidats) == 1 and trajets[trajet] == 1:
+            cible = candidats[0]
+            nouveaux.remove(cible)
+            yield nom, cible
+        else:
+            yield nom, None
+    for nom in sorted(nouveaux):
+        yield None, nom
+
+
+def changements(avant, apres):
+    for ancien, nouveau in apparier(avant.operations, apres.operations):
+        op = avant.operations.get(ancien)
+        cible = apres.operations.get(nouveau)
+        if op is None:
+            yield ancien, nouveau, NOUVEAU, f"opération ajoutée ({route(cible)})", set()
+            continue
+        if cible is None:
+            trajet = route(op)
+            raison = apres.exclusions.get(trajet)
+            texte = f"opération retirée ({trajet})"
+            if raison:
+                texte += f" — écartée à la lecture : {raison}"
+            yield ancien, nouveau, PERTE, texte, set()
+            continue
+        if ancien != nouveau:
+            yield ancien, nouveau, RUPTURE, f"opération renommée à route identique ({route(cible)})", set()
+        for chemin, a, b in ecarts(objet_metier(op, "service_id"), objet_metier(cible, "service_id")):
+            direction = "requête" if chemin[0] == "request" else "réponse"
+            niveau, texte = decrire(chemin, a, b, direction)
+            indices = set()
+            if len(chemin) >= 2 and chemin[0] == "responses":
+                indices.add(("ResultatAppel.Refus", chemin[1]))
+            yield ancien, nouveau, niveau, texte, indices
+        for cle, direction in (("request", "requête"), ("responses", "réponse")):
+            ids = avant.modeles_de(op.get(cle)) | apres.modeles_de(cible.get(cle))
+            for nom in sorted(ids & avant.modeles.keys() & apres.modeles.keys()):
+                for chemin, a, b in ecarts(avant.modeles[nom], apres.modeles[nom], (direction, nom)):
+                    niveau, texte = decrire(chemin, a, b, direction)
+                    champ = chemin[3] if len(chemin) >= 4 and chemin[2] == "fields" else ""
+                    yield ancien, nouveau, niveau, texte, {(nom_kotlin(nom), champ.replace(".", "_"))}
+        schemas = set(op["access"]["security_scheme_ids"] + cible["access"]["security_scheme_ids"])
+        for nom in sorted(schemas):
+            for chemin, a, b in ecarts(avant.securites.get(nom, ABSENT), apres.securites.get(nom, ABSENT), ("authentification", nom)):
+                niveau, texte = decrire(chemin, a, b, "")
+                yield ancien, nouveau, niveau, texte, set()
+        for chemin, a, b in ecarts(avant.adresse, apres.adresse, ("service",)):
+            niveau, texte = decrire(chemin, a, b, "")
+            yield ancien, nouveau, niveau, texte, set()
+
+
+def nom_kotlin(nom):
+    return "".join(part[:1].upper() + part[1:] for part in re.split(r"[-._]", nom))
+
+
+def droit_kotlin(code):
+    texte = unicodedata.normalize("NFD", code.rsplit(":", 1)[-1])
+    texte = "".join(c for c in texte if unicodedata.category(c) != "Mn")
+    return re.sub("[^A-Z0-9]+", "_", texte.upper()).strip("_")
+
+
+HORS_CODE = re.compile(r'"""[\s\S]*?"""|//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
+APPEL = re.compile(
+    r"(?P<recepteur>\b\w+(?:\s*\??\.\s*\w+)*)(?:\s*\??\.\s*"
+    r"(?P<appel>`[^`]+`|\w+)\s*(?=[(<{])|\s*::\s*(?P<ref>`[^`]+`|\w+))"
+)
+IMPORT = re.compile(r"(?m)^\s*import\s+atelier\.mobile\.moteur\.([\w.`*]+)(?:\s+as\s+(\w+))?")
+LIAISON = re.compile(r"\b(\w+)\s*:\s*(?:[\w.`]+\.)?([A-Z]\w*)\b")
+LECTURE = re.compile(r"(?=(\b\w+)\s*\??\.\s*(\w+))")
+
+
+def noms_receveurs(code, types):
+    if not types:
+        return set()
+    type_re = "|".join(re.escape(t) for t in sorted(types))
+    kotlin = rf"\b(\w+)\s*:\s*(?:atelier\.mobile\.moteur\.(?:[\w`]+\.)*)?(?:{type_re})\b"
+    java = rf"\b(?:{type_re})\s+(\w+)\b"
+    return set(re.findall(kotlin, code)) | set(re.findall(java, code)) | types
+
+
+class Usages:
+    def __init__(self, racine, contrat, fichier):
+        self.appels = defaultdict(set)
+        self.symboles = defaultdict(set)
+        self.impl = defaultdict(set)
+        self.protocole = defaultdict(set)
+        self.liaisons = defaultdict(set)
+        self.lectures = defaultdict(set)
+        self.statuts = defaultdict(set)
+        self.client = nom_kotlin(fichier)
+        self.client = self.client[:1].lower() + self.client[1:]
+        multiple = sum(1 for _ in (racine / "moteur/contrats").glob("*.json")) > 1
+        protocole = racine / "moteur/session.json"
+        session = json.loads(protocole.read_bytes()) if protocole.is_file() and not protocole.is_symlink() else {}
+        reference = session.get("refresh", {}).get("operation_ref", {})
+        for objet in objets(session):
+            if "operation_id" in objet and appartient(objet, contrat.id, multiple):
+                self.protocole[objet["operation_id"]].add("moteur/session.json")
+        for module in racine.iterdir():
+            if not module.is_dir() or module.is_symlink() or module.name in {"moteur", "moteur-android"}:
+                continue
+            sources = module / "src"
+            if sources.is_symlink():
+                continue
+            for source in sources.rglob("*"):
+                if source.suffix not in {".kt", ".java"} or not source.is_file() or source.is_symlink():
+                    continue
+                chemin = source.relative_to(racine).as_posix()
+                code = HORS_CODE.sub(" ", source.read_text(encoding="utf-8"))
+                imports = IMPORT.findall(code)
+                corps = IMPORT.sub("", code)
+                types_importes = {}
+                ns = self.client if multiple else ""
+                types_service = {"Service"}
+                types_client = set()
+                for qualifie, alias in imports:
+                    paquet, _, nom = qualifie.replace("`", "").rpartition(".")
+                    if paquet == ns or nom == "Droit":
+                        types_importes[alias or nom] = nom
+                        if re.search(rf"\b{alias or re.escape(nom)}\b", corps):
+                            self.symboles[nom].add(chemin)
+                        if nom == "*":
+                            for symbole in re.findall(r"\b[A-Z][A-Za-z0-9_]*\b", corps):
+                                self.symboles[symbole].add(chemin)
+                        if nom in {"Client", "*"} and multiple:
+                            types_client.add(alias or "Client")
+                    if nom == "Service" and not paquet and alias:
+                        types_service.add(alias)
+                    if nom == "Droit":
+                        self.indexer_droits(code, alias or nom, chemin)
+                    if nom == "ResultatAppel":
+                        type_resultat = alias or nom
+                        if re.search(rf"\b{type_resultat}\s*\.\s*Refus\b", corps) and re.search(r"\bstatut\b", corps):
+                            for statut in re.findall(r"\b[45]\d\d\b", corps):
+                                self.statuts[statut].add(chemin)
+                for variable, type_nom in LIAISON.findall(corps):
+                    modele = types_importes.get(type_nom)
+                    if modele:
+                        self.liaisons[modele].add(variable)
+                for lecture in LECTURE.findall(corps):
+                    self.lectures[lecture].add(chemin)
+                services = noms_receveurs(code, types_service)
+                services.update(re.findall(
+                    r"\b(?:val|var)\s+(\w+)\s*=\s*(?:\w+\.)*obtenirService\s*\(", code
+                ))
+                clients = noms_receveurs(code, types_client)
+                if multiple:
+                    services = {f"{s}.{self.client}" for s in services}
+                receveurs = services | clients
+                for appel in APPEL.finditer(code):
+                    nom = (appel["appel"] or appel["ref"]).strip("`")
+                    recepteur = re.sub(r"[\s?]", "", appel["recepteur"])
+                    if recepteur in receveurs or any(
+                        recepteur.endswith("." + s) for s in receveurs
+                    ):
+                        self.appels[nom].add(chemin)
+                if reference and appartient(reference, contrat.id, multiple) and re.search(
+                    r"\b(?:actualiserSession|reprendreSession|obtenirService)\b", code
+                ):
+                    self.impl[reference["operation_id"]].add(chemin)
+                self.indexer_droits(code, "Droit", chemin)
+
+    def indexer_droits(self, code, symbole, chemin):
+        for droit in re.findall(rf"\b{symbole}\s*\.\s*([A-Z][A-Z0-9_]*)\b", code):
+            self.symboles[f"Droit.{droit}"].add(chemin)
+
+    def fichiers(self, operation, donnees, indices):
+        droit = (donnees or {}).get("access", {}).get("permissions", [])
+        fichiers = set(self.appels[operation.replace(".", "_")]) | self.protocole[operation] | self.impl[operation]
+        for code in droit:
+            fichiers.update(self.symboles[f"Droit.{droit_kotlin(code)}"])
+        if fichiers:
+            for modele, champ in indices:
+                if modele == "ResultatAppel.Refus":
+                    fichiers.update(self.statuts[champ])
+                else:
+                    fichiers.update(self.symboles[modele])
+                    for variable in self.liaisons[modele]:
+                        fichiers.update(self.lectures[variable, champ])
+        return fichiers
+
+
+def appartient(objet, identite, multiple):
+    identifiant = objet.get("contract_id")
+    return identifiant == identite if identifiant is not None else not multiple
+
+
+def rapport(avant, apres, usages, tout):
+    groupes = defaultdict(lambda: defaultdict(set))
+    inutilises = Counter()
+    for ancien, nouveau, niveau, texte, indices in changements(avant, apres):
+        nom = ancien or nouveau
+        fichiers = usages.fichiers(nom, avant.operations.get(ancien), indices) if ancien else set()
+        etiquette = f"{ancien} → {nouveau}" if ancien and nouveau and ancien != nouveau else nom
+        if fichiers or tout:
+            groupes[niveau][etiquette, texte].update(fichiers)
+        else:
+            if ancien is None:
+                etiquette += " ajouté"
+            if nouveau is None:
+                etiquette += " retiré"
+            inutilises[etiquette] += 1
+    if not groupes and not inutilises:
+        print("Aucun changement fonctionnel.")
+    for niveau, operations in sorted(groupes.items()):
+        print(TITRES[niveau])
+        for (nom, texte), fichiers in sorted(operations.items()):
+            print(f"  {nom} — {texte}")
+            print("    " + (", ".join(sorted(fichiers)) if fichiers else "Aucune référence repérée."))
+    if inutilises:
+        noms = sorted(inutilises)
+        apercu = ", ".join(noms[:6]) + ("…" if len(noms) > 6 else "")
+        print(f"Sans référence repérée — {len(noms)} opération(s), {sum(inutilises.values())} changement(s) ({apercu}).")
+
+
+def adopter(cible, octets):
+    mode = S_IMODE(cible.stat().st_mode)
+    temporaire = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=cible.parent, prefix=".contrat-", delete=False) as fichier:
+            temporaire = Path(fichier.name)
+            os.fchmod(fichier.fileno(), mode)
+            fichier.write(octets)
+            fichier.flush()
+            os.fsync(fichier.fileno())
+        os.replace(temporaire, cible)
+    finally:
+        if temporaire is not None:
+            temporaire.unlink(missing_ok=True)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    action = cli.add_mutually_exclusive_group()
+    action.add_argument("--adopter", action="store_true", help="remplacer le seul fichier de contrat")
+    action.add_argument("--tout", action="store_true", help="détailler aussi les opérations sans référence")
+    cli.add_argument("service", help="nom du fichier en place, sans .json")
+    cli.add_argument("nouveau", type=Path, help="contrat JSON produit par read:service")
+    args = cli.parse_args()
+    if not re.fullmatch(r"[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*", args.service):
+        cli.error("Nom de service invalide.")
+    racine = Path(__file__).resolve().parent
+    cible = racine / "moteur/contrats" / f"{args.service}.json"
+    try:
+        if cible.is_symlink() or cible.parent.resolve() != cible.parent:
+            raise ValueError("Le contrat en place doit être un fichier local à la coque.")
+        avant = Contrat(json.loads(cible.read_bytes()))
+        octets = args.nouveau.read_bytes()
+        apres = Contrat(json.loads(octets))
+        if avant.id != apres.id:
+            raise ValueError(f"Identité du contrat différente : {avant.id} → {apres.id}.")
+        if args.adopter:
+            adopter(cible, octets)
+            print(f"Contrat remplacé — {cible.relative_to(racine)}")
+        else:
+            rapport(avant, apres, Usages(racine, avant, args.service), args.tout)
+    except (OSError, ValueError, KeyError, AttributeError, TypeError) as erreur:
+        cli.exit(2, f"suivre-service : {erreur}\n")
+
+
+if __name__ == "__main__":
+    main()

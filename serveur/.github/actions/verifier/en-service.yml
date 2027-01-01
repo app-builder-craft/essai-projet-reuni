@@ -1,0 +1,5 @@
+# Les exports publiés sont autonomes. oasdiff ne doit pas résoudre de $ref externes.
+allow-external-refs: false
+severity-levels: en-service.txt
+# Un build publié peut appeler une opération que le service qualifie de brouillon.
+stability-level: draft

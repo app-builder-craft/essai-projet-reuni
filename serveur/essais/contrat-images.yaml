@@ -1,0 +1,15 @@
+  /pages/images/{image}:
+    get:
+      operationId: image-page
+      description: Image PNG référencée par une page autorisée à cette session.
+      parameters:
+        - { in: path, name: image, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Image PNG de la page.
+          content:
+            image/png:
+              schema: { type: string, format: binary, contentMediaType: application/octet-stream }
+        '401': { $ref: '#/components/responses/Identification' }
+        '404': { $ref: '#/components/responses/ProblemeInstantane' }
+        '500': { $ref: '#/components/responses/ProblemeInstantane' }

@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "message-catalog",
+  "source_locale": "fr",
+  "target_locales": [],
+  "messages": {
+    "app.title": {
+      "description": "Nom visible du produit",
+      "source": "Studio des lucioles",
+      "origin": "conception",
+      "translations": {}
+    },
+    "page_1111111111111111.route-title": {
+      "description": "Titre de la route",
+      "source": "Studio des lucioles",
+      "origin": "conception",
+      "translations": {}
+    },
+    "page_1111111111111111.title": {
+      "description": "Titre de page",
+      "source": "Studio des lucioles",
+      "origin": "conception",
+      "translations": {}
+    },
+    "socle.access.denied.body": {
+      "description": "Corps du refus d’accès",
+      "source": "Vous ne disposez pas des droits nécessaires pour consulter cette page.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.access.denied.title": {
+      "description": "Titre du refus d’accès",
+      "source": "Accès refusé",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.boot.failed": {
+      "description": "Erreur de démarrage",
+      "source": "L’application n’a pas pu démarrer.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.color-scheme.dark": {
+      "description": "Schéma sombre",
+      "source": "Sombre",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.color-scheme.label": {
+      "description": "Choix du schéma",
+      "source": "Couleurs",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.color-scheme.light": {
+      "description": "Schéma clair",
+      "source": "Clair",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.color-scheme.system": {
+      "description": "Schéma du système",
+      "source": "Automatique",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.display.label": {
+      "description": "Bouton des réglages",
+      "source": "Affichage",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.document.title": {
+      "description": "Titre du document",
+      "source": "Studio des lucioles",
+      "origin": "conception",
+      "translations": {}
+    },
+    "socle.error.establish": {
+      "description": "Échec de l’établissement de la session",
+      "source": "La session ne peut pas être établie.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.error.pending": {
+      "description": "Commande déjà en cours",
+      "source": "Une requête est déjà en cours.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.error.read": {
+      "description": "Erreur de lecture",
+      "source": "La lecture ne peut pas être effectuée.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.error.request": {
+      "description": "Erreur de commande",
+      "source": "La requête ne peut pas être traitée.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.error.session": {
+      "description": "Erreur de session",
+      "source": "La session ne peut pas être utilisée.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.language.label": {
+      "description": "Choix de la langue",
+      "source": "Langue",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.navigation.label": {
+      "description": "Nom de la navigation",
+      "source": "Navigation principale",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.navigation.open": {
+      "description": "Bouton du menu de navigation",
+      "source": "Navigation",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.navigation.skip": {
+      "description": "Lien d’évitement",
+      "source": "Aller au contenu",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.noscript": {
+      "description": "Avertissement JavaScript indisponible",
+      "source": "JavaScript est nécessaire pour utiliser cette application.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.page.failed": {
+      "description": "Page non chargée",
+      "source": "La page n’a pas pu être chargée.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.page.pending": {
+      "description": "État de réalisation",
+      "source": "Cette page doit être réalisée depuis son contrat validé.",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.page.retry": {
+      "description": "Bouton de rechargement",
+      "source": "Réessayer",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.spacing.comfortable": {
+      "description": "Espacement courant",
+      "source": "Confortable",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.spacing.compact": {
+      "description": "Espacement réduit",
+      "source": "Compact",
+      "origin": "socle",
+      "translations": {}
+    },
+    "socle.spacing.label": {
+      "description": "Choix de l’espacement",
+      "source": "Espacement",
+      "origin": "socle",
+      "translations": {}
+    }
+  }
+}

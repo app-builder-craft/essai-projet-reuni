@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.1.0",
+  "kind": "backend-contract-definition",
+  "contract": {
+    "description": "Créneaux fictifs de 30 minutes, en UTC. Les corps JSON sont fermés. Les créneaux et les en-têtes protègent les données d’autrui.",
+    "id": "studio",
+    "status": "planned",
+    "title": "Studio des lucioles",
+    "version": "0.1.0"
+  },
+  "source": {
+    "id": "adoption",
+    "authority": "declared"
+  },
+  "basis": {
+    "snapshot_uri": "descriptions/service/reference.json",
+    "sha256": "11eda2262f46a66449be7922bdb97619884c11162da8603745f300d350015b92"
+  },
+  "decision": {
+    "snapshot_uri": "descriptions/service/decision.json",
+    "sha256": "110ba5d4940700c7820e7c1f3fa89b5192245f61686952cbc807e50947688cff"
+  }
+}

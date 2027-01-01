@@ -1,0 +1,12 @@
+{
+  "web": "angular-pwa",
+  "pile": "go",
+  "nom": "Studio des lucioles",
+  "android": "example.lucioles",
+  "service": "studio",
+  "relecteur": "soumailakouda",
+  "github": "app-builder-craft/essai-projet-reuni",
+  "web_revision": "cf3a069df894eee104c9c32e7ea4cbd939151dc2",
+  "serveur_revision": "b96550b8117be2afb0e32bca371a9cef2aa70c98",
+  "mobile_revision": "55cc7eed5330f9bbdfd1d9f937896e9f58c8ee9c"
+}

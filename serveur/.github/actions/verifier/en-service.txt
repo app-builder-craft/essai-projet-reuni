@@ -1,0 +1,10 @@
+response-optional-property-added warn
+response-required-property-added warn
+response-property-enum-value-added warn
+response-non-success-status-removed err
+api-path-removed-with-deprecation err
+api-removed-with-deprecation err
+request-parameter-removed-with-deprecation err
+request-property-removed-with-deprecation err
+response-required-property-removed-with-deprecation err
+webhook-removed-with-deprecation err

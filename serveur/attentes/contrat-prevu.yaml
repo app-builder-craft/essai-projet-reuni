@@ -1,0 +1,391 @@
+openapi: 3.1.1
+info:
+  title: Studio des lucioles
+  version: 0.1.0
+  description: >-
+    Service fictif pour une liste de créneaux de 30 minutes. Les débuts
+    sont en UTC. Les paramètres de requête inconnus sont ignorés. Les
+    corps JSON de requête sont fermés. Les créneaux et en-têtes protègent
+    l’identité du titulaire d’une réservation et les données de l’autre client.
+x-atelier-contract:
+  lifecycle: planned
+  authority: declared
+  contract_id: studio-lucioles-api
+  service_id: studio-lucioles
+  source_id: studio-lucioles-prevu
+servers:
+  - url: https://studio-lucioles.example
+    x-atelier-environment: demo
+security:
+  - Jeton: []
+paths:
+  /pages/images/{image}:
+    get:
+      operationId: image-page
+      description: Image PNG référencée par une page autorisée à cette session.
+      parameters:
+        - { in: path, name: image, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Image PNG de la page.
+          content:
+            image/png:
+              schema: { type: string, format: binary, contentMediaType: application/octet-stream }
+        '401': { $ref: '#/components/responses/Identification' }
+        '404': { $ref: '#/components/responses/ProblemeInstantane' }
+        '500': { $ref: '#/components/responses/ProblemeInstantane' }
+  /sessions:
+    get:
+      operationId: relireSession
+      x-session-refresh: { pollIntervalSeconds: 5, signalOperationId: signalSession }
+      parameters:
+        - { name: If-None-Match, in: header, schema: { type: string } }
+      responses:
+        '200':
+          description: Projection courante de la session.
+          headers: &cacheSession
+            ETag: { required: true, schema: { type: string } }
+            Cache-Control: { required: true, schema: { type: string } }
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [personne, menu, chemins]
+                properties:
+                  personne:
+                    type: object
+                    additionalProperties: false
+                    required: [identifiant]
+                    properties:
+                      identifiant: { type: string }
+                  menu:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [titre, chemin, actions]
+                      properties:
+                        titre: { type: string }
+                        chemin: { type: string }
+                        actions: { type: array, items: { type: string } }
+                  chemins: { type: array, items: { type: string } }
+        '304': { description: Projection inchangée, headers: *cacheSession }
+        '401': { $ref: '#/components/responses/ProblemeInstantane' }
+        '500': { $ref: '#/components/responses/ProblemeInstantane' }
+    post:
+      operationId: entrer
+      description: >-
+        Ouvre une session personnelle pour une heure par défaut, sans
+        prolongation. Une paire incorrecte et un identifiant inconnu donnent
+        le même refus. Après cinq échecs en une minute pour un identifiant,
+        la tentative suivante est limitée même avec des identifiants valides.
+        Les autres personnes et les sessions déjà ouvertes restent utilisables.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Entree' }
+      responses:
+        '200':
+          description: Session personnelle avec les seules actions permises.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '400': { $ref: '#/components/responses/Illisible' }
+        '401': { $ref: '#/components/responses/Identification' }
+        '413': { $ref: '#/components/responses/TropGrand' }
+        '422': { $ref: '#/components/responses/Invalide' }
+        '429':
+          description: Limite de connexion atteinte pour cet identifiant. Le délai est dans l’en-tête Retry-After.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Probleme' }
+    delete:
+      operationId: sortir
+      description: Révoque uniquement la session correspondant au jeton présenté.
+      responses:
+        '204':
+          description: Session révoquée, corps vide.
+        '401': { $ref: '#/components/responses/Identification' }
+  /creneaux:
+    get:
+      operationId: lister
+      description: >-
+        Créneaux strictement futurs du seul client de la session, dans l’ordre
+        des débuts. Accessible aussi au lecteur. Les paramètres de requête
+        inconnus sont ignorés.
+      responses:
+        '200':
+          description: Liste éventuellement vide, vue par la personne connectée.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Liste' }
+        '401': { $ref: '#/components/responses/Identification' }
+  /reservations:
+    post:
+      operationId: reserver
+      # OpenAPI 3.1 : le droit exigé, sous le nom que l'écran lit dans le menu.
+      security: [{ Jeton: ['/studio#reserver'] }]
+      description: >-
+        Exige le droit actuel /studio#reserver, y compris pour une reprise.
+        Vérifie dans l’ordre la session, le droit, la validité de la demande
+        et l’appartenance du créneau au client de la session. La personne
+        retrouve sa réservation même après le début. Sinon, un créneau dont
+        le début est atteint est fermé. Un créneau futur a un seul titulaire.
+        Réservation et trace de succès sont enregistrées ensemble.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Demande' }
+      responses:
+        '200':
+          description: Même confirmation pour une réservation avec trace ou sa reprise sans écriture.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Reservation' }
+        '400': { $ref: '#/components/responses/Illisible' }
+        '401': { $ref: '#/components/responses/Identification' }
+        '403':
+          description: Droit de réserver absent, quelle que soit la cible.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Probleme' }
+        '404':
+          description: Même réponse pour un créneau absent ou hors client.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Probleme' }
+        '409':
+          description: Début atteint ou créneau futur réservé par un autre membre.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Probleme' }
+        '413': { $ref: '#/components/responses/TropGrand' }
+        '422': { $ref: '#/components/responses/Invalide' }
+        '500':
+          description: Échec interne avant la trace, aucune réservation conservée.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Probleme' }
+  /pages/{page}:
+    get:
+      operationId: lire-page
+      parameters: &parametre-page
+        - { in: path, name: page, required: true, schema: { type: string } }
+      responses:
+        '200': &page-a2ui
+          description: Page A2UI pour la personne connectée.
+          content:
+            application/a2ui+json:
+              schema: { type: array, items: { type: object } }
+        '401': { $ref: '#/components/responses/Identification' }
+        '403': { $ref: '#/components/responses/ProblemeInstantane' }
+        '404': { $ref: '#/components/responses/ProblemeInstantane' }
+        '406': { $ref: '#/components/responses/ProblemeInstantane' }
+        '500': { $ref: '#/components/responses/ProblemeInstantane' }
+  /pages/{page}/actions:
+    post:
+      operationId: agir-page
+      parameters: *parametre-page
+      requestBody:
+        required: true
+        content:
+          application/a2ui+json:
+            schema:
+              type: object
+              required: [version, action]
+              additionalProperties: false
+              properties:
+                version: { type: string, enum: [v0.9] }
+                action:
+                  type: object
+                  required: [name, surfaceId, sourceComponentId, timestamp, context]
+                  additionalProperties: false
+                  properties:
+                    name: { type: string }
+                    surfaceId: { type: string }
+                    sourceComponentId: { type: string }
+                    timestamp: { type: string, format: date-time }
+                    context:
+                      type: object
+                      required: [creneau]
+                      additionalProperties: false
+                      properties:
+                        creneau: { type: string, minLength: 1 }
+      responses:
+        '200': *page-a2ui
+        '400': { $ref: '#/components/responses/ProblemeInstantane' }
+        '401': { $ref: '#/components/responses/Identification' }
+        '403': { $ref: '#/components/responses/ProblemeInstantane' }
+        '404': { $ref: '#/components/responses/ProblemeInstantane' }
+        '406': { $ref: '#/components/responses/ProblemeInstantane' }
+        '409': { $ref: '#/components/responses/ProblemeInstantane' }
+        '413': { $ref: '#/components/responses/ProblemeInstantane' }
+        '415': { $ref: '#/components/responses/ProblemeInstantane' }
+        '422':
+          description: Geste invalide avec pointeurs JSON dans errors.
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required: [type, title, status, errors]
+                properties:
+                  type: { type: string }
+                  title: { type: string }
+                  status: { type: integer }
+                  errors:
+                    type: object
+                    additionalProperties: { type: array, items: { type: string } }
+        '500': { $ref: '#/components/responses/ProblemeInstantane' }
+  /sessions/signal:
+    get:
+      operationId: signalSession
+      responses:
+        '200':
+          description: Flux de demandes de relecture.
+          content:
+            text/event-stream:
+              schema: { type: string }
+              example: "event: relis\ndata:\n\n"
+        '401': { $ref: '#/components/responses/ProblemeInstantane' }
+        '429': { $ref: '#/components/responses/ProblemeInstantane' }
+        '500': { $ref: '#/components/responses/ProblemeInstantane' }
+        '503': { $ref: '#/components/responses/ProblemeInstantane' }
+components:
+  securitySchemes:
+    Jeton:
+      type: http
+      scheme: bearer
+      description: Jeton individuel opaque obtenu par entrer.
+  responses:
+    ProblemeInstantane:
+      description: Refus RFC 9457.
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            required: [type, title, status]
+            properties:
+              type: { type: string }
+              title: { type: string }
+              status: { type: integer }
+    Illisible:
+      description: Corps absent ou illisible, que certaines piles refusent en 422.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Probleme' }
+    TropGrand:
+      description: Corps au-delà de la taille admise par la pile, 32 Mio au plus.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Probleme' }
+    Invalide:
+      description: Corps non conforme ou superflu, et selon la pile absent ou illisible.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Probleme' }
+    Identification:
+      description: Identifiants incorrects ou session absente, inconnue, expirée ou révoquée. En-tête WWW-Authenticate de schéma Bearer.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Probleme' }
+  schemas:
+    Entree:
+      type: object
+      description: Identifiants fictifs de la personne.
+      additionalProperties: false
+      required: [identifiant, mot_de_passe]
+      properties:
+        identifiant: { type: string, minLength: 1, description: Identifiant de la personne. }
+        mot_de_passe: { type: string, minLength: 1, description: Mot de passe. }
+    Session:
+      type: object
+      description: Session ouverte, avec la personne, son menu et ses chemins permis.
+      additionalProperties: false
+      required: [jeton, personne, menu, chemins]
+      properties:
+        jeton: { type: string, minLength: 1, description: Nouveau jeton Bearer opaque. }
+        personne:
+          description: Seule personne connectée.
+          $ref: '#/components/schemas/Personne'
+        menu:
+          type: array
+          description: Menu de la personne connectée.
+          items: { $ref: '#/components/schemas/EntreeMenu' }
+        chemins:
+          type: array
+          description: Chemins de page permis.
+          items: { type: string }
+    Personne:
+      type: object
+      description: Personne connectée.
+      additionalProperties: false
+      required: [identifiant]
+      properties:
+        identifiant: { type: string, minLength: 1, description: Identifiant de la personne. }
+    EntreeMenu:
+      type: object
+      description: Entrée de menu et actions permises, fournies par le service.
+      additionalProperties: false
+      required: [titre, chemin, actions]
+      properties:
+        titre: { type: string, description: Libellé du menu. }
+        chemin: { type: string, description: Chemin de la page. }
+        actions:
+          type: array
+          description: Le membre reçoit reserver et le lecteur reçoit un tableau vide.
+          items: { type: string }
+    Liste:
+      type: array
+      description: Créneaux futurs du client de la session.
+      items: { $ref: '#/components/schemas/Creneau' }
+    Creneau:
+      type: object
+      description: Créneau et état vu par la personne connectée.
+      additionalProperties: false
+      required: [creneau, debut, etat]
+      properties:
+        creneau: { type: string, minLength: 1, description: Référence du créneau. }
+        debut: { type: string, format: date-time, description: Début UTC en Z. }
+        etat: { type: string, enum: [libre, réservé, réservé par moi], description: État vu par la personne connectée. }
+    Demande:
+      type: object
+      description: Le client et la personne viennent exclusivement de la session.
+      additionalProperties: false
+      required: [creneau]
+      properties:
+        creneau: { type: string, minLength: 1, description: Référence du créneau. }
+    Reservation:
+      type: object
+      description: Confirmation, identique à chaque reprise.
+      additionalProperties: false
+      required: [creneau, etat]
+      properties:
+        creneau: { type: string, minLength: 1, description: Référence du créneau. }
+        etat: { type: string, enum: [réservé par moi], description: État pour la personne connectée. }
+    Probleme:
+      type: object
+      description: >-
+        Refus au format RFC 9457. L’écran traduit `type`. Aucun membre ne
+        divulgue de donnée d’autrui ni de détail interne.
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          description: Motif stable du refus.
+          enum:
+            - urn:studio:identification
+            - urn:studio:interdit
+            - urn:studio:introuvable
+            - urn:studio:occupe
+            - urn:studio:commence
+            - urn:studio:invalide
+            - urn:studio:trop-de-tentatives
+            - urn:studio:erreur-interne
+        title: { type: string, description: Résumé lisible du refus. }
+        status: { type: integer, description: Statut HTTP repris dans le corps. }
+        detail: { type: string, description: Précision publique. }
+        instance: { type: string, description: Référence de cette occurrence. }

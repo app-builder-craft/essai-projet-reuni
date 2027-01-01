@@ -1,0 +1,40 @@
+name: Versions de l’atelier
+on:
+  schedule:
+    - cron: '37 9 * * 1'
+permissions:
+  contents: read
+  issues: write
+jobs:
+  versions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: web/package.json
+      - name: Comparer les versions qualifiées
+        run: bun run --silent check:versions-atelier | tee "$RUNNER_TEMP/versions.md" | tee -a "$GITHUB_STEP_SUMMARY"
+      # Une seule issue : ouverte au premier écart, mise à jour ensuite, fermée quand tout est à jour.
+      - name: Prévenir par une issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITRE: Une mise à jour de l’atelier est prête
+        run: |
+          rapport="$RUNNER_TEMP/versions.md"
+          issue=$(gh issue list --state open --limit 200 --json number,title --jq '.[] | select(.title == env.TITRE) | .number' | head -n 1)
+          case "$(head -n 1 "$rapport")" in
+            Écarts*)
+              if [ -n "$issue" ]; then gh issue edit "$issue" --body-file "$rapport"
+              else gh issue create --title "$TITRE" --body-file "$rapport"; fi ;;
+            'À jour'*)
+              if [ -n "$issue" ]; then gh issue close "$issue" --comment 'Les versions sont à jour.'; fi ;;
+          esac

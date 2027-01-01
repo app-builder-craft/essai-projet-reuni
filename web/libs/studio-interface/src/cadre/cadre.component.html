@@ -1,0 +1,82 @@
+<header>
+    @if (frame.languages().length > 1) {
+        <nav class="cadre-langues" aria-label="Langue" i18n-aria-label="Choix de la langue@@socle.language.label">
+            @for (language of frame.languages(); track language.code) {
+                <a
+                    [href]="language.href"
+                    [attr.hreflang]="language.code"
+                    [attr.lang]="language.code"
+                    [attr.aria-current]="language.current ? 'page' : null"
+                    >{{ language.label }}</a
+                >
+            }
+        </nav>
+    }
+    <div class="cadre-apparence">
+        <button
+            type="button"
+            #displayButton
+            aria-label="Affichage"
+            i18n-aria-label="Bouton des réglages@@socle.display.label"
+            [attr.aria-expanded]="displayOpen()"
+            aria-controls="cadre-affichage"
+            (click)="displayOpen.set(!displayOpen())"
+        >
+            <span aria-hidden="true" class="cadre-icone"></span>
+        </button>
+        <div id="cadre-affichage" class="cadre-panneau" [hidden]="!displayOpen()">
+            <fieldset>
+                <legend i18n="Choix du schéma@@socle.color-scheme.label">Couleurs</legend>
+                <label
+                    ><input
+                        type="radio"
+                        name="cadre-scheme"
+                        value="system"
+                        [checked]="frame.scheme() === 'system'"
+                        (change)="frame.setScheme('system')"
+                    /><span i18n="Schéma du système@@socle.color-scheme.system">Automatique</span></label
+                >
+                <label
+                    ><input
+                        type="radio"
+                        name="cadre-scheme"
+                        value="light"
+                        [checked]="frame.scheme() === 'light'"
+                        (change)="frame.setScheme('light')"
+                    /><span i18n="Schéma clair@@socle.color-scheme.light">Clair</span></label
+                >
+                <label
+                    ><input
+                        type="radio"
+                        name="cadre-scheme"
+                        value="dark"
+                        [checked]="frame.scheme() === 'dark'"
+                        (change)="frame.setScheme('dark')"
+                    /><span i18n="Schéma sombre@@socle.color-scheme.dark">Sombre</span></label
+                >
+            </fieldset>
+            <fieldset class="cadre-espacement">
+                <legend i18n="Choix de l’espacement@@socle.spacing.label">Espacement</legend>
+                <label
+                    ><input
+                        type="radio"
+                        name="cadre-spacing"
+                        value="comfortable"
+                        [checked]="frame.spacing() === 'comfortable'"
+                        (change)="frame.setSpacing('comfortable')"
+                    /><span i18n="Espacement courant@@socle.spacing.comfortable">Confortable</span></label
+                >
+                <label
+                    ><input
+                        type="radio"
+                        name="cadre-spacing"
+                        value="compact"
+                        [checked]="frame.spacing() === 'compact'"
+                        (change)="frame.setSpacing('compact')"
+                    /><span i18n="Espacement réduit@@socle.spacing.compact">Compact</span></label
+                >
+            </fieldset>
+        </div>
+    </div>
+</header>
+<ng-content />

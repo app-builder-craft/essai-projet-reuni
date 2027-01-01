@@ -1,0 +1,15 @@
+{
+    "name": "Studio des lucioles",
+    "short_name": "Studio des lucioles",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

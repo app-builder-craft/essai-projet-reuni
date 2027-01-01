@@ -1,0 +1,29 @@
+{
+  "dureeSessionSecondes": 3600,
+  "dureeSessionExpireeSecondes": 2,
+  "dureeCreneauMinutes": 30,
+  "clients": ["nord", "sud"],
+  "droits": {
+    "membre": { "chemins": ["/studio"], "actions": ["reserver"] },
+    "lecteur": { "chemins": ["/studio"], "actions": [] }
+  },
+  "personnes": [
+    { "identifiant": "nora", "mot_de_passe": "EXEMPLE-nora", "client": "nord", "profil": "membre" },
+    { "identifiant": "noe", "mot_de_passe": "EXEMPLE-noe", "client": "nord", "profil": "membre" },
+    { "identifiant": "nina", "mot_de_passe": "EXEMPLE-nina", "client": "nord", "profil": "lecteur" },
+    { "identifiant": "sami", "mot_de_passe": "EXEMPLE-sami", "client": "sud", "profil": "membre" }
+  ],
+  "creneaux": [
+    { "creneau": "nord-passe", "client": "nord", "debut": -60 },
+    { "creneau": "nord-au-debut", "client": "nord", "debut": 0 },
+    { "creneau": "nord-suivant", "client": "nord", "debut": 60 },
+    { "creneau": "sud-proche", "client": "sud", "debut": 30 },
+    { "creneau": "nord-proche", "client": "nord", "debut": 30 },
+    { "creneau": "commun", "client": "nord", "debut": 90 },
+    { "creneau": "commun", "client": "sud", "debut": 90 }
+  ],
+  "debutProcheMinutes": 0.25,
+  "sessions": [],
+  "reservations": [],
+  "traces": []
+}

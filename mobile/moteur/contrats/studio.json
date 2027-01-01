@@ -1,0 +1,2946 @@
+{
+  "contract": {
+    "description": "Créneaux fictifs de 30 minutes, en UTC. Les corps JSON sont fermés. Les créneaux et les en-têtes protègent les données d’autrui.",
+    "id": "studio",
+    "status": "reference",
+    "title": "Studio des lucioles",
+    "version": "0.1.0"
+  },
+  "kind": "backend-contract",
+  "models": [
+    {
+      "description": "Sans description dans la source : ActionPage",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/ActionPage",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "description": "Sans description dans la source : context",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ActionPage/properties/context",
+              "source_id": "studio"
+            }
+          ],
+          "name": "context",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "model",
+            "model_id": "demande"
+          }
+        },
+        {
+          "description": "Sans description dans la source : name",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ActionPage/properties/name",
+              "source_id": "studio"
+            }
+          ],
+          "name": "name",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : sourceComponentId",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ActionPage/properties/sourceComponentId",
+              "source_id": "studio"
+            }
+          ],
+          "name": "sourceComponentId",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : surfaceId",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ActionPage/properties/surfaceId",
+              "source_id": "studio"
+            }
+          ],
+          "name": "surfaceId",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : timestamp",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ActionPage/properties/timestamp",
+              "source_id": "studio"
+            }
+          ],
+          "name": "timestamp",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "datetime"
+          }
+        }
+      ],
+      "id": "action-page",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : Creneau",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/Creneau",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "constraints": {
+            "min_length": 1
+          },
+          "description": "Sans description dans la source : creneau",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Creneau/properties/creneau",
+              "source_id": "studio"
+            }
+          ],
+          "name": "creneau",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : debut",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Creneau/properties/debut",
+              "source_id": "studio"
+            }
+          ],
+          "name": "debut",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "datetime"
+          }
+        },
+        {
+          "allowed_values": [
+            "libre",
+            "réservé",
+            "réservé par moi"
+          ],
+          "description": "Sans description dans la source : etat",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Creneau/properties/etat",
+              "source_id": "studio"
+            }
+          ],
+          "name": "etat",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "creneau",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : Demande",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/Demande",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "constraints": {
+            "min_length": 1
+          },
+          "description": "Sans description dans la source : creneau",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Demande/properties/creneau",
+              "source_id": "studio"
+            }
+          ],
+          "name": "creneau",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "demande",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : Entree",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/Entree",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "constraints": {
+            "min_length": 1
+          },
+          "description": "Sans description dans la source : identifiant",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Entree/properties/identifiant",
+              "source_id": "studio"
+            }
+          ],
+          "name": "identifiant",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "constraints": {
+            "min_length": 1
+          },
+          "description": "Sans description dans la source : mot_de_passe",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Entree/properties/mot_de_passe",
+              "source_id": "studio"
+            }
+          ],
+          "name": "mot_de_passe",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "entree",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : EntreeMenu",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/EntreeMenu",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "allowed_values": [
+            "reserver"
+          ],
+          "constraints": {
+            "max_items": 1
+          },
+          "description": "Sans description dans la source : actions",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/EntreeMenu/properties/actions",
+              "source_id": "studio"
+            }
+          ],
+          "name": "actions",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "primitive",
+              "name": "string"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "description": "Sans description dans la source : chemin",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/EntreeMenu/properties/chemin",
+              "source_id": "studio"
+            }
+          ],
+          "name": "chemin",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : titre",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/EntreeMenu/properties/titre",
+              "source_id": "studio"
+            }
+          ],
+          "name": "titre",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "entree-menu",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "additional_properties": {
+        "items": {
+          "kind": "primitive",
+          "name": "string"
+        },
+        "kind": "array"
+      },
+      "description": "Sans description dans la source : erreur-geste-errors",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/ErreurGeste/properties/errors",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [],
+      "id": "erreur-geste-errors",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : ErreurGeste",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/ErreurGeste",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "description": "Sans description dans la source : errors",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ErreurGeste/properties/errors",
+              "source_id": "studio"
+            }
+          ],
+          "name": "errors",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "model",
+            "model_id": "erreur-geste-errors"
+          }
+        },
+        {
+          "description": "Sans description dans la source : status",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ErreurGeste/properties/status",
+              "source_id": "studio"
+            }
+          ],
+          "name": "status",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "description": "Sans description dans la source : title",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ErreurGeste/properties/title",
+              "source_id": "studio"
+            }
+          ],
+          "name": "title",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : type",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ErreurGeste/properties/type",
+              "source_id": "studio"
+            }
+          ],
+          "name": "type",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "erreur-geste",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : get-creneaux-200",
+      "evidence": [
+        {
+          "locator": "#/paths//creneaux/get/responses/200/content/application/json/schema",
+          "source_id": "studio"
+        }
+      ],
+      "id": "get-creneaux-200",
+      "items": {
+        "kind": "model",
+        "model_id": "creneau"
+      },
+      "kind": "array",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : get-pages-images-image-200",
+      "evidence": [
+        {
+          "locator": "#/paths//pages/images/{image}/get/responses/200/content/image/png/schema",
+          "source_id": "studio"
+        }
+      ],
+      "id": "get-pages-images-image-200",
+      "kind": "scalar",
+      "status": "reference",
+      "type": {
+        "kind": "primitive",
+        "name": "binary"
+      }
+    },
+    {
+      "description": "Sans description dans la source : get-pages-page-200-application-a2ui-json",
+      "evidence": [
+        {
+          "locator": "#/paths//pages/{page}/get/responses/200/content/application/a2ui+json/schema",
+          "source_id": "studio"
+        }
+      ],
+      "id": "get-pages-page-200-application-a2ui-json",
+      "items": {
+        "kind": "primitive",
+        "name": "json"
+      },
+      "kind": "array",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : get-pages-page-200-application-json",
+      "evidence": [
+        {
+          "locator": "#/paths//pages/{page}/get/responses/200/content/application/json/schema",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "description": "Sans description dans la source : log_id",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/200/content/application/json/schema/properties/log_id",
+              "source_id": "studio"
+            }
+          ],
+          "name": "log_id",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : states",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/200/content/application/json/schema/properties/states",
+              "source_id": "studio"
+            }
+          ],
+          "name": "states",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "primitive",
+              "name": "json"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "description": "Sans description dans la source : variables",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/200/content/application/json/schema/properties/variables",
+              "source_id": "studio"
+            }
+          ],
+          "name": "variables",
+          "nullable": true,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "model",
+              "model_id": "variable-divkit"
+            },
+            "kind": "array"
+          }
+        }
+      ],
+      "id": "get-pages-page-200-application-json",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : get-sessions-signal-200",
+      "evidence": [
+        {
+          "locator": "#/paths//sessions/signal/get/responses/200/content/text/event-stream/schema",
+          "source_id": "studio"
+        }
+      ],
+      "id": "get-sessions-signal-200",
+      "kind": "scalar",
+      "status": "reference",
+      "type": {
+        "kind": "primitive",
+        "name": "string"
+      }
+    },
+    {
+      "description": "Sans description dans la source : MessageGeste",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/MessageGeste",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "description": "Sans description dans la source : action",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/MessageGeste/properties/action",
+              "source_id": "studio"
+            }
+          ],
+          "name": "action",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "model",
+            "model_id": "action-page"
+          }
+        },
+        {
+          "allowed_values": [
+            "v0.9"
+          ],
+          "description": "Sans description dans la source : version",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/MessageGeste/properties/version",
+              "source_id": "studio"
+            }
+          ],
+          "name": "version",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "message-geste",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : Personne",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/Personne",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "constraints": {
+            "min_length": 1
+          },
+          "description": "Sans description dans la source : identifiant",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Personne/properties/identifiant",
+              "source_id": "studio"
+            }
+          ],
+          "name": "identifiant",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "personne",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : post-pages-page-actions-200-application-a2ui-json",
+      "evidence": [
+        {
+          "locator": "#/paths//pages/{page}/actions/post/responses/200/content/application/a2ui+json/schema",
+          "source_id": "studio"
+        }
+      ],
+      "id": "post-pages-page-actions-200-application-a2ui-json",
+      "items": {
+        "kind": "primitive",
+        "name": "json"
+      },
+      "kind": "array",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : post-pages-page-actions-200-application-json",
+      "evidence": [
+        {
+          "locator": "#/paths//pages/{page}/actions/post/responses/200/content/application/json/schema",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "description": "Sans description dans la source : log_id",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/200/content/application/json/schema/properties/log_id",
+              "source_id": "studio"
+            }
+          ],
+          "name": "log_id",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : states",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/200/content/application/json/schema/properties/states",
+              "source_id": "studio"
+            }
+          ],
+          "name": "states",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "primitive",
+              "name": "json"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "description": "Sans description dans la source : variables",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/200/content/application/json/schema/properties/variables",
+              "source_id": "studio"
+            }
+          ],
+          "name": "variables",
+          "nullable": true,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "model",
+              "model_id": "variable-divkit"
+            },
+            "kind": "array"
+          }
+        }
+      ],
+      "id": "post-pages-page-actions-200-application-json",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : Probleme",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/Probleme",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "description": "Sans description dans la source : status",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Probleme/properties/status",
+              "source_id": "studio"
+            }
+          ],
+          "name": "status",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "description": "Sans description dans la source : title",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Probleme/properties/title",
+              "source_id": "studio"
+            }
+          ],
+          "name": "title",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "allowed_values": [
+            "urn:studio:identification",
+            "urn:studio:interdit",
+            "urn:studio:invalide",
+            "urn:studio:trop-de-tentatives",
+            "urn:studio:erreur-interne",
+            "urn:studio:introuvable",
+            "urn:studio:commence",
+            "urn:studio:occupe"
+          ],
+          "description": "Sans description dans la source : type",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Probleme/properties/type",
+              "source_id": "studio"
+            }
+          ],
+          "name": "type",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "probleme",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : ProblemeSignal",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/ProblemeSignal",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "description": "Sans description dans la source : status",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ProblemeSignal/properties/status",
+              "source_id": "studio"
+            }
+          ],
+          "name": "status",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "description": "Sans description dans la source : title",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ProblemeSignal/properties/title",
+              "source_id": "studio"
+            }
+          ],
+          "name": "title",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "allowed_values": [
+            "urn:studio:trop-de-flux",
+            "urn:studio:signal-indisponible"
+          ],
+          "description": "Sans description dans la source : type",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ProblemeSignal/properties/type",
+              "source_id": "studio"
+            }
+          ],
+          "name": "type",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "probleme-signal",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : ProjectionSession",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/ProjectionSession",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "constraints": {
+            "max_items": 3,
+            "min_items": 1
+          },
+          "description": "Sans description dans la source : chemins",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ProjectionSession/properties/chemins",
+              "source_id": "studio"
+            }
+          ],
+          "name": "chemins",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "primitive",
+              "name": "string"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "constraints": {
+            "max_items": 3,
+            "min_items": 1
+          },
+          "description": "Sans description dans la source : menu",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ProjectionSession/properties/menu",
+              "source_id": "studio"
+            }
+          ],
+          "name": "menu",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "model",
+              "model_id": "entree-menu"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "description": "Sans description dans la source : personne",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/ProjectionSession/properties/personne",
+              "source_id": "studio"
+            }
+          ],
+          "name": "personne",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "model",
+            "model_id": "personne"
+          }
+        }
+      ],
+      "id": "projection-session",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : Reservation",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/Reservation",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "constraints": {
+            "min_length": 1
+          },
+          "description": "Sans description dans la source : creneau",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Reservation/properties/creneau",
+              "source_id": "studio"
+            }
+          ],
+          "name": "creneau",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "allowed_values": [
+            "réservé par moi"
+          ],
+          "description": "Sans description dans la source : etat",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Reservation/properties/etat",
+              "source_id": "studio"
+            }
+          ],
+          "name": "etat",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "reservation",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : Session",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/Session",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "constraints": {
+            "max_items": 3,
+            "min_items": 1
+          },
+          "description": "Sans description dans la source : chemins",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Session/properties/chemins",
+              "source_id": "studio"
+            }
+          ],
+          "name": "chemins",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "primitive",
+              "name": "string"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "constraints": {
+            "min_length": 1
+          },
+          "description": "Sans description dans la source : jeton",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Session/properties/jeton",
+              "source_id": "studio"
+            }
+          ],
+          "name": "jeton",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "constraints": {
+            "max_items": 3,
+            "min_items": 1
+          },
+          "description": "Sans description dans la source : menu",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Session/properties/menu",
+              "source_id": "studio"
+            }
+          ],
+          "name": "menu",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "model",
+              "model_id": "entree-menu"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "description": "Sans description dans la source : personne",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/Session/properties/personne",
+              "source_id": "studio"
+            }
+          ],
+          "name": "personne",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "model",
+            "model_id": "personne"
+          }
+        }
+      ],
+      "id": "session",
+      "kind": "object",
+      "status": "reference"
+    },
+    {
+      "description": "Sans description dans la source : VariableDivkit",
+      "evidence": [
+        {
+          "locator": "#/components/schemas/VariableDivkit",
+          "source_id": "studio"
+        }
+      ],
+      "fields": [
+        {
+          "description": "Sans description dans la source : name",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/VariableDivkit/properties/name",
+              "source_id": "studio"
+            }
+          ],
+          "name": "name",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : type",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/VariableDivkit/properties/type",
+              "source_id": "studio"
+            }
+          ],
+          "name": "type",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "description": "Sans description dans la source : value",
+          "evidence": [
+            {
+              "locator": "#/components/schemas/VariableDivkit/properties/value",
+              "source_id": "studio"
+            }
+          ],
+          "name": "value",
+          "nullable": false,
+          "required": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "variable-divkit",
+      "kind": "object",
+      "status": "reference"
+    }
+  ],
+  "operations": [
+    {
+      "access": {
+        "mode": "authenticated",
+        "permissions": [],
+        "security_scheme_ids": [
+          "jeton"
+        ]
+      },
+      "description": "Liste les créneaux strictement futurs de son client dans l’ordre des débuts, y compris pour le lecteur. Ignore les paramètres de requête inconnus.",
+      "evidence": [
+        {
+          "locator": "#/paths//creneaux/get",
+          "source_id": "studio"
+        }
+      ],
+      "id": "lister",
+      "method": "GET",
+      "path": "/creneaux",
+      "request": {
+        "parameters": []
+      },
+      "responses": [
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//creneaux/get/responses/200/content/application/json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/json",
+            "model_id": "get-creneaux-200"
+          },
+          "description": "Liste éventuellement vide, vue par la personne connectée.",
+          "evidence": [
+            {
+              "locator": "#/paths//creneaux/get/responses/200",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "success",
+          "status": 200
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//creneaux/get/responses/401/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Identifiants incorrects ou session absente, inconnue, expirée ou révoquée (urn:studio:identification).",
+          "evidence": [
+            {
+              "locator": "#/paths//creneaux/get/responses/401",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 401
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//creneaux/get/responses/500/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Erreur interne (urn:studio:erreur-interne).",
+          "evidence": [
+            {
+              "locator": "#/paths//creneaux/get/responses/500",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 500
+        }
+      ],
+      "service_id": "studio",
+      "status": "reference"
+    },
+    {
+      "access": {
+        "mode": "authenticated",
+        "permissions": [],
+        "security_scheme_ids": [
+          "jeton"
+        ]
+      },
+      "description": "Sans description dans la source : GET /pages/{page}",
+      "evidence": [
+        {
+          "locator": "#/paths//pages/{page}/get",
+          "source_id": "studio"
+        }
+      ],
+      "id": "lire-page",
+      "method": "GET",
+      "path": "/pages/{page}",
+      "request": {
+        "parameters": [
+          {
+            "description": "Sans description dans la source : page",
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/get/parameters/0",
+                "source_id": "studio"
+              }
+            ],
+            "in": "path",
+            "name": "page",
+            "required": true,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "bodies": [
+            {
+              "envelope": {
+                "kind": "none"
+              },
+              "evidence": [
+                {
+                  "locator": "#/paths//pages/{page}/get/responses/200/content/application/a2ui+json",
+                  "source_id": "studio"
+                }
+              ],
+              "media_type": "application/a2ui+json",
+              "model_id": "get-pages-page-200-application-a2ui-json"
+            },
+            {
+              "envelope": {
+                "kind": "none"
+              },
+              "evidence": [
+                {
+                  "locator": "#/paths//pages/{page}/get/responses/200/content/application/json",
+                  "source_id": "studio"
+                }
+              ],
+              "media_type": "application/json",
+              "model_id": "get-pages-page-200-application-json"
+            }
+          ],
+          "description": "Page A2UI ou DivKit",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/200",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "success",
+          "status": 200
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/get/responses/401/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Identifiants incorrects ou session absente, inconnue, expirée ou révoquée (urn:studio:identification).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/401",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 401
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/get/responses/403/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Droit requis pour cette action absent (urn:studio:interdit).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/403",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 403
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/get/responses/404/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Créneau absent ou hors client (urn:studio:introuvable).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/404",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 404
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/get/responses/406/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Not Acceptable",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/406",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 406
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/get/responses/422/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps non conforme ou contenant des champs superflus (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/422",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 422
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/get/responses/500/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Erreur interne (urn:studio:erreur-interne).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/get/responses/500",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 500
+        }
+      ],
+      "service_id": "studio",
+      "status": "reference"
+    },
+    {
+      "access": {
+        "mode": "authenticated",
+        "permissions": [],
+        "security_scheme_ids": [
+          "jeton"
+        ]
+      },
+      "description": "Sans description dans la source : POST /pages/{page}/actions",
+      "evidence": [
+        {
+          "locator": "#/paths//pages/{page}/actions/post",
+          "source_id": "studio"
+        }
+      ],
+      "id": "agir-page",
+      "method": "POST",
+      "path": "/pages/{page}/actions",
+      "request": {
+        "body": {
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/requestBody",
+              "source_id": "studio"
+            }
+          ],
+          "media_types": [
+            "application/a2ui+json"
+          ],
+          "model_id": "message-geste",
+          "required": true
+        },
+        "parameters": [
+          {
+            "description": "Sans description dans la source : page",
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/parameters/0",
+                "source_id": "studio"
+              }
+            ],
+            "in": "path",
+            "name": "page",
+            "required": true,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "bodies": [
+            {
+              "envelope": {
+                "kind": "none"
+              },
+              "evidence": [
+                {
+                  "locator": "#/paths//pages/{page}/actions/post/responses/200/content/application/a2ui+json",
+                  "source_id": "studio"
+                }
+              ],
+              "media_type": "application/a2ui+json",
+              "model_id": "post-pages-page-actions-200-application-a2ui-json"
+            },
+            {
+              "envelope": {
+                "kind": "none"
+              },
+              "evidence": [
+                {
+                  "locator": "#/paths//pages/{page}/actions/post/responses/200/content/application/json",
+                  "source_id": "studio"
+                }
+              ],
+              "media_type": "application/json",
+              "model_id": "post-pages-page-actions-200-application-json"
+            }
+          ],
+          "description": "Page A2UI ou DivKit",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/200",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "success",
+          "status": 200
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/400/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps absent ou illisible (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/400",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 400
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/401/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Identifiants incorrects ou session absente, inconnue, expirée ou révoquée (urn:studio:identification).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/401",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 401
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/403/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Droit requis pour cette action absent (urn:studio:interdit).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/403",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 403
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/404/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Créneau absent ou hors client (urn:studio:introuvable).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/404",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 404
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/406/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Not Acceptable",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/406",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 406
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/408/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Délai de lecture du corps dépassé (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/408",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 408
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/413/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps trop volumineux (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/413",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 413
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/415/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Type de contenu non pris en charge (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/415",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 415
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/422/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "erreur-geste"
+          },
+          "description": "Geste invalide avec pointeurs",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/422",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 422
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/{page}/actions/post/responses/500/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Erreur interne (urn:studio:erreur-interne).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/{page}/actions/post/responses/500",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 500
+        }
+      ],
+      "service_id": "studio",
+      "status": "reference"
+    },
+    {
+      "access": {
+        "mode": "authenticated",
+        "permissions": [],
+        "security_scheme_ids": [
+          "jeton"
+        ]
+      },
+      "description": "Sans description dans la source : GET /pages/images/{image}",
+      "evidence": [
+        {
+          "locator": "#/paths//pages/images/{image}/get",
+          "source_id": "studio"
+        }
+      ],
+      "id": "image-page",
+      "method": "GET",
+      "path": "/pages/images/{image}",
+      "request": {
+        "parameters": [
+          {
+            "description": "Sans description dans la source : image",
+            "evidence": [
+              {
+                "locator": "#/paths//pages/images/{image}/get/parameters/0",
+                "source_id": "studio"
+              }
+            ],
+            "in": "path",
+            "name": "image",
+            "required": true,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/images/{image}/get/responses/200/content/image/png",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "image/png",
+            "model_id": "get-pages-images-image-200"
+          },
+          "description": "Image PNG de la page",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/images/{image}/get/responses/200",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "success",
+          "status": 200
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/images/{image}/get/responses/401/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Identifiants incorrects ou session absente, inconnue, expirée ou révoquée (urn:studio:identification).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/images/{image}/get/responses/401",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 401
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/images/{image}/get/responses/404/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Créneau absent ou hors client (urn:studio:introuvable).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/images/{image}/get/responses/404",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 404
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/images/{image}/get/responses/422/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps non conforme ou contenant des champs superflus (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/images/{image}/get/responses/422",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 422
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//pages/images/{image}/get/responses/500/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Erreur interne (urn:studio:erreur-interne).",
+          "evidence": [
+            {
+              "locator": "#/paths//pages/images/{image}/get/responses/500",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 500
+        }
+      ],
+      "service_id": "studio",
+      "status": "reference"
+    },
+    {
+      "access": {
+        "mode": "authorized",
+        "permissions": [
+          "/studio#reserver"
+        ],
+        "security_scheme_ids": [
+          "jeton"
+        ]
+      },
+      "description": "Vérifie la session, le droit actuel /studio#reserver, le corps et le client du créneau. Une reprise personnelle réussit même après le début. La réservation et sa trace sont atomiques.",
+      "evidence": [
+        {
+          "locator": "#/paths//reservations/post",
+          "source_id": "studio"
+        }
+      ],
+      "id": "reserver",
+      "method": "POST",
+      "path": "/reservations",
+      "request": {
+        "body": {
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/requestBody",
+              "source_id": "studio"
+            }
+          ],
+          "media_types": [
+            "application/json"
+          ],
+          "model_id": "demande",
+          "required": true
+        },
+        "parameters": []
+      },
+      "responses": [
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/200/content/application/json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/json",
+            "model_id": "reservation"
+          },
+          "description": "Même confirmation pour une réservation avec trace ou sa reprise sans écriture.",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/200",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "success",
+          "status": 200
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/400/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps absent ou illisible (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/400",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 400
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/401/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Identifiants incorrects ou session absente, inconnue, expirée ou révoquée (urn:studio:identification).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/401",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 401
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/403/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Droit requis pour cette action absent (urn:studio:interdit).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/403",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 403
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/404/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Créneau absent ou hors client (urn:studio:introuvable).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/404",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 404
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/408/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Délai de lecture du corps dépassé (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/408",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 408
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/409/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Créneau dont le début est atteint (urn:studio:commence) ou créneau futur déjà réservé par autrui (urn:studio:occupe).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/409",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 409
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/413/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps trop volumineux (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/413",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 413
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/415/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Type de contenu non pris en charge (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/415",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 415
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/422/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps non conforme ou contenant des champs superflus (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/422",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 422
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//reservations/post/responses/500/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Erreur interne (urn:studio:erreur-interne).",
+          "evidence": [
+            {
+              "locator": "#/paths//reservations/post/responses/500",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 500
+        }
+      ],
+      "service_id": "studio",
+      "status": "reference"
+    },
+    {
+      "access": {
+        "mode": "authenticated",
+        "permissions": [],
+        "security_scheme_ids": [
+          "jeton"
+        ]
+      },
+      "description": "Relit la personne, son menu et ses chemins avec les droits courants, sans jeton ni prolongation.",
+      "evidence": [
+        {
+          "locator": "#/paths//sessions/get",
+          "source_id": "studio"
+        }
+      ],
+      "id": "relire-session",
+      "method": "GET",
+      "path": "/sessions",
+      "request": {
+        "parameters": [
+          {
+            "description": "Validateur conservé avec la projection de ce jeton.",
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/get/parameters/0",
+                "source_id": "studio"
+              }
+            ],
+            "in": "header",
+            "name": "If-None-Match",
+            "required": false,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/get/responses/200/content/application/json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/json",
+            "model_id": "projection-session"
+          },
+          "description": "Projection courante de la session.",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/get/responses/200",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "success",
+          "status": 200
+        },
+        {
+          "description": "Projection inchangée, corps vide.",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/get/responses/304",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 304
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/get/responses/401/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Identifiants incorrects ou session absente, inconnue, expirée ou révoquée (urn:studio:identification).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/get/responses/401",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 401
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/get/responses/500/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Erreur interne (urn:studio:erreur-interne).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/get/responses/500",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 500
+        }
+      ],
+      "service_id": "studio",
+      "session_refresh": {
+        "poll_interval_seconds": 5,
+        "signal_operation_id": "signal-session"
+      },
+      "status": "reference"
+    },
+    {
+      "access": {
+        "mode": "public",
+        "permissions": [],
+        "security_scheme_ids": []
+      },
+      "description": "Ouvre une session personnelle pour une heure par défaut, sans prolongation. Cinq échecs en une minute limitent la tentative suivante du même identifiant.",
+      "evidence": [
+        {
+          "locator": "#/paths//sessions/post",
+          "source_id": "studio"
+        }
+      ],
+      "id": "entrer",
+      "method": "POST",
+      "path": "/sessions",
+      "request": {
+        "body": {
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/requestBody",
+              "source_id": "studio"
+            }
+          ],
+          "media_types": [
+            "application/json"
+          ],
+          "model_id": "entree",
+          "required": true
+        },
+        "parameters": []
+      },
+      "responses": [
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/post/responses/200/content/application/json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/json",
+            "model_id": "session"
+          },
+          "description": "Session personnelle avec les seules actions permises.",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/responses/200",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "success",
+          "status": 200
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/post/responses/400/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps absent ou illisible (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/responses/400",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 400
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/post/responses/401/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Identifiants incorrects ou session absente, inconnue, expirée ou révoquée (urn:studio:identification).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/responses/401",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 401
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/post/responses/408/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Délai de lecture du corps dépassé (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/responses/408",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 408
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/post/responses/413/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps trop volumineux (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/responses/413",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 413
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/post/responses/415/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Type de contenu non pris en charge (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/responses/415",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 415
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/post/responses/422/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Corps non conforme ou contenant des champs superflus (urn:studio:invalide).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/responses/422",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 422
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/post/responses/429/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Limite de connexion atteinte pour cet identifiant (urn:studio:trop-de-tentatives).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/responses/429",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 429
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/post/responses/500/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Erreur interne (urn:studio:erreur-interne).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/post/responses/500",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 500
+        }
+      ],
+      "service_id": "studio",
+      "status": "reference"
+    },
+    {
+      "access": {
+        "mode": "authenticated",
+        "permissions": [],
+        "security_scheme_ids": [
+          "jeton"
+        ]
+      },
+      "description": "Révoque uniquement la session présentée.",
+      "evidence": [
+        {
+          "locator": "#/paths//sessions/delete",
+          "source_id": "studio"
+        }
+      ],
+      "id": "sortir",
+      "method": "DELETE",
+      "path": "/sessions",
+      "request": {
+        "parameters": []
+      },
+      "responses": [
+        {
+          "description": "Session révoquée, corps vide.",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/delete/responses/204",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "success",
+          "status": 204
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/delete/responses/401/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Identifiants incorrects ou session absente, inconnue, expirée ou révoquée (urn:studio:identification).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/delete/responses/401",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 401
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/delete/responses/500/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Erreur interne (urn:studio:erreur-interne).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/delete/responses/500",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 500
+        }
+      ],
+      "service_id": "studio",
+      "status": "reference"
+    },
+    {
+      "access": {
+        "mode": "authenticated",
+        "permissions": [],
+        "security_scheme_ids": [
+          "jeton"
+        ]
+      },
+      "description": "Flux SSE sans données. Une trame relis à l’ouverture et pour chaque invalidation. Battement 15 s, durée maximale 5 min, quatre flux par personne et par instance.",
+      "evidence": [
+        {
+          "locator": "#/paths//sessions/signal/get",
+          "source_id": "studio"
+        }
+      ],
+      "id": "signal-session",
+      "method": "GET",
+      "path": "/sessions/signal",
+      "request": {
+        "parameters": []
+      },
+      "responses": [
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/signal/get/responses/200/content/text/event-stream",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "text/event-stream",
+            "model_id": "get-sessions-signal-200"
+          },
+          "description": "Flux de demandes de relecture.",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/signal/get/responses/200",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "success",
+          "status": 200
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/signal/get/responses/401/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Identifiants incorrects ou session absente, inconnue, expirée ou révoquée (urn:studio:identification).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/signal/get/responses/401",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 401
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/signal/get/responses/429/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme-signal"
+          },
+          "description": "Limite de flux de cette personne atteinte sur cette instance",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/signal/get/responses/429",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 429
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/signal/get/responses/500/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme"
+          },
+          "description": "Erreur interne (urn:studio:erreur-interne).",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/signal/get/responses/500",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 500
+        },
+        {
+          "body": {
+            "envelope": {
+              "kind": "none"
+            },
+            "evidence": [
+              {
+                "locator": "#/paths//sessions/signal/get/responses/503/content/application/problem+json",
+                "source_id": "studio"
+              }
+            ],
+            "media_type": "application/problem+json",
+            "model_id": "probleme-signal"
+          },
+          "description": "Écoute des invalidations indisponible",
+          "evidence": [
+            {
+              "locator": "#/paths//sessions/signal/get/responses/503",
+              "source_id": "studio"
+            }
+          ],
+          "outcome": "error",
+          "status": 503
+        }
+      ],
+      "service_id": "studio",
+      "status": "reference"
+    }
+  ],
+  "schema_version": "1.1.0",
+  "security_schemes": [
+    {
+      "description": "Jeton individuel opaque obtenu par entrer.",
+      "evidence": [
+        {
+          "locator": "#/components/securitySchemes/Jeton",
+          "source_id": "studio"
+        }
+      ],
+      "id": "jeton",
+      "kind": "bearer",
+      "status": "reference"
+    }
+  ],
+  "services": [
+    {
+      "base_urls": [
+        {
+          "environment": "demo",
+          "url": "https://studio-lucioles.example/"
+        }
+      ],
+      "description": "Créneaux fictifs de 30 minutes, en UTC. Les corps JSON sont fermés. Les créneaux et les en-têtes protègent les données d’autrui.",
+      "evidence": [
+        {
+          "locator": "#/servers",
+          "source_id": "studio"
+        },
+        {
+          "locator": "x-atelier-reading {\"mode\":\"tolerant\",\"operations\":{\"declared\":9,\"compiled\":9,\"excluded\":0},\"rules\":{\"inline-model\":8,\"missing-description\":72,\"typed-map\":1},\"ignored_keywords\":{\"additionalProperties\":14,\"contentMediaType\":1,\"format\":3,\"headers\":13},\"unused_models\":0,\"access_undescribed\":0,\"excluded\":[]}",
+          "source_id": "studio"
+        },
+        {
+          "locator": "read:service --service",
+          "source_id": "studio"
+        }
+      ],
+      "id": "studio",
+      "status": "reference"
+    }
+  ],
+  "sources": [
+    {
+      "authority": "observational",
+      "id": "studio",
+      "kind": "openapi",
+      "sha256": "8849a7d25bd6887660aa4261054ca55e175691c26fd269480dca6dc6f2dbcbfd",
+      "snapshot_uri": "descriptions/service/export.json",
+      "status": "reference"
+    }
+  ]
+}

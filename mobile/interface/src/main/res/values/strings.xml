@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">"Studio des lucioles"</string>
+    <string name="accueil">Bienvenue au Studio des lucioles</string>
+</resources>

@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "application-shell-manifest",
+  "app_name": "studio",
+  "profile": "angular-pwa",
+  "design_ref": {
+    "path": "descriptions/studio.design.json",
+    "sha256": "59f8835bd427fc63e3d8943be9c4c717aa654783faefd30146a0691d01982297"
+  },
+  "sources": [
+    {
+      "genre": "design",
+      "path": "descriptions/design/project-brief.md",
+      "sha256": "54961fa5fb32785e111657bec95dc0d6cbc4f235b7bc64f6d758963fca49d4dc",
+      "bytes": 971
+    },
+    {
+      "genre": "contract",
+      "path": "descriptions/service/adoption.json",
+      "sha256": "f13bd778e104de1985d9aeae34d665c44a67c8f8c7e89dd05d52c16013e1ac30",
+      "bytes": 744
+    },
+    {
+      "genre": "contract",
+      "path": "descriptions/service/cible.json",
+      "sha256": "1568fa92095b7dd341dc771f58201155660afdfb26288f96e7a95e5443aee0d8",
+      "bytes": 126997
+    },
+    {
+      "genre": "contract",
+      "path": "descriptions/service/export.json",
+      "sha256": "8849a7d25bd6887660aa4261054ca55e175691c26fd269480dca6dc6f2dbcbfd",
+      "bytes": 18679
+    },
+    {
+      "genre": "design",
+      "path": "descriptions/studio.design.json",
+      "sha256": "59f8835bd427fc63e3d8943be9c4c717aa654783faefd30146a0691d01982297",
+      "bytes": 3232
+    },
+    {
+      "genre": "texts",
+      "path": "descriptions/texts/shells/catalog.studio.json",
+      "sha256": "17b88d2d3351507a4266435904d06b32b9f9239217282eb3a62b63b124ceb529",
+      "bytes": 5118
+    },
+    {
+      "genre": "texts",
+      "path": "descriptions/texts/shells/glossary.json",
+      "sha256": "1e6740bb2bd8a957a1d5dda9a438c74dc4c60ad2f7829ac764e1ae4c02f882e9",
+      "bytes": 93
+    },
+    {
+      "genre": "theme",
+      "path": "descriptions/theme/observatory/base.tokens.json",
+      "sha256": "97c571c5f700c31abaf75232fa54c04cafffa730eedef58227641af91190aa9a",
+      "bytes": 10666
+    },
+    {
+      "genre": "theme",
+      "path": "descriptions/theme/observatory/dark.tokens.json",
+      "sha256": "92b3089a6e60ae733297d935f43083a1b459a1e54bf255adf8658267e4f5d84e",
+      "bytes": 13583
+    },
+    {
+      "genre": "theme",
+      "path": "descriptions/theme/observatory/light.tokens.json",
+      "sha256": "7e905c1797a60693a96d8475e19255dbf60085cbb8215488656c7897f6d48892",
+      "bytes": 13251
+    },
+    {
+      "genre": "theme",
+      "path": "descriptions/theme/observatory/theme.resolver.json",
+      "sha256": "71c5045947a42406650e5a20bbc5e6f756bd29046726b6d2f479e0ca567c2b9d",
+      "bytes": 638
+    }
+  ],
+  "experience_id": "citizen-web",
+  "generated_files": [
+    {
+      "path": "apps/studio/.atelier/libraries.json",
+      "bytes": 110,
+      "sha256": "cda5c67b852885ad3f90d4a3f57dc792337c6a5dc45715ac351978cbe2587dd5"
+    },
+    {
+      "path": "apps/studio/.atelier/pages/page_1111111111111111.json",
+      "bytes": 1819,
+      "sha256": "e71abf6bfe95824f71b54f943b3246b99c8402d9e1bd0cb7fe87343a7a8cc8ab"
+    },
+    {
+      "path": "apps/studio/deploy/content-security-policy.conf",
+      "bytes": 938,
+      "sha256": "b3205beb35f847de197a8d24e0c527eb779af4d837106c3d0a0f9f0a7966391b"
+    },
+    {
+      "path": "apps/studio/eslint.config.mjs",
+      "bytes": 6707,
+      "sha256": "0abe87d5ef5e29de2e1255d16f7fc094aca5b7a5ea465b204e3300a3f17d0faf"
+    },
+    {
+      "path": "apps/studio/project.json",
+      "bytes": 4022,
+      "sha256": "6a915802927832d7ec2ff8e8768d2152e2c2918e5c92ea58de19db7a25bcb1bf"
+    },
+    {
+      "path": "apps/studio/public/icon.svg",
+      "bytes": 273,
+      "sha256": "6169b70afd7002ca51a7bc319894b8adf2476fa6f65103e5e11a568958bf4d22"
+    },
+    {
+      "path": "apps/studio/public/manifest.webmanifest",
+      "bytes": 324,
+      "sha256": "06fe7a2e34f2047f50c71143ce3c637c54b411d65b1f4530030d3ad0bb93a340"
+    },
+    {
+      "path": "apps/studio/public/sw.js",
+      "bytes": 1461,
+      "sha256": "421d6673ae98149607a949401c727de09ebe66756dbcae0f730e4f60c0bf2b10"
+    },
+    {
+      "path": "apps/studio/src/app/access.guard.spec.ts",
+      "bytes": 3078,
+      "sha256": "327581a0bef78e5deb0bd2b98ca8a649e68eda5c753d8511ea0192018a5ce3df"
+    },
+    {
+      "path": "apps/studio/src/app/access.guard.ts",
+      "bytes": 2695,
+      "sha256": "0905e81b6f470902c4b57af860472b33b1c48ca89210419e4518febefbd2430b"
+    },
+    {
+      "path": "apps/studio/src/app/app.config.ts",
+      "bytes": 517,
+      "sha256": "beb3216218b3634d7de49f94f86a7ea308e85124cff80b9fc289ddb4837c18f3"
+    },
+    {
+      "path": "apps/studio/src/app/app.routes.ts",
+      "bytes": 466,
+      "sha256": "83d93d3124fa38f8b9cdfdb39e9294d72c9d2ab52f69207b9b39647f26b4c081"
+    },
+    {
+      "path": "apps/studio/src/app/app.ts",
+      "bytes": 3327,
+      "sha256": "4a0a997fbfe6519afaf1c411e67847a6936868bd15b717f980078b0d9e5c1f3a"
+    },
+    {
+      "path": "apps/studio/src/app/frame-failure.ts",
+      "bytes": 1137,
+      "sha256": "da681e82f6508c7fd1f7e31678a0fa966b3fba76477b34b40461485124c0f4cf"
+    },
+    {
+      "path": "apps/studio/src/app/page-error.ts",
+      "bytes": 1322,
+      "sha256": "24392f27cb7f97f877972ab58970c049746e22c0fb76ed899f4ef706fcc73ef9"
+    },
+    {
+      "path": "apps/studio/src/app/page-failure.ts",
+      "bytes": 1130,
+      "sha256": "bd8a2ec78b25a1c9fe4d96174dd648c60a057fac30b706e8c012100923e2ea6a"
+    },
+    {
+      "path": "apps/studio/src/boot-screen.css",
+      "bytes": 1666,
+      "sha256": "baecd0f32ca0ddb1cfd45b1f7d45dadc03ca4378b742620a8cd167edcad9fff1"
+    },
+    {
+      "path": "apps/studio/src/index.html",
+      "bytes": 1279,
+      "sha256": "7597eb4fd52e1e71d2f122ba927b6cf8b58366ebbca413c1d3bccbf24847fe42"
+    },
+    {
+      "path": "apps/studio/src/main.ts",
+      "bytes": 2036,
+      "sha256": "fdd52ea2827f6c371af4f94c1fe43276aefd80ae46a439133da5df6053f8eea2"
+    },
+    {
+      "path": "apps/studio/src/styles.scss",
+      "bytes": 105,
+      "sha256": "5d564191ae410960b84e9a2de9906bbdc445bc91ea824089790a503e9da8cc3a"
+    },
+    {
+      "path": "apps/studio/tsconfig.app.json",
+      "bytes": 538,
+      "sha256": "777a30957d7afbb0f829779bc1e63f0ddf76684baff54c5d0042670b878993b2"
+    },
+    {
+      "path": "apps/studio/tsconfig.json",
+      "bytes": 735,
+      "sha256": "27fceebef1c8fe7e9c49aa8b0bf8c0f9e2c0da9bc51aae3f7636700490d88d52"
+    },
+    {
+      "path": "apps/studio/tsconfig.spec.json",
+      "bytes": 240,
+      "sha256": "2755580d902e56d6bbf40ad870d624d18bc3ac5c9780efa16548776b63198a70"
+    },
+    {
+      "path": "libs/studio-interface/eslint.advice.config.mjs",
+      "bytes": 2424,
+      "sha256": "ffc21cf6aa0d0c07f8946163941933e0b4db3ad502344df34330a7cfc8ca74b6"
+    },
+    {
+      "path": "libs/studio-interface/eslint.config.mjs",
+      "bytes": 20150,
+      "sha256": "dbc1c6025ca51ab52d87fb7cb0aa41c450e4907316eb354f16aa296641ea9ef8"
+    },
+    {
+      "path": "libs/studio-interface/lint-advice.mjs",
+      "bytes": 5832,
+      "sha256": "804bead36f34ca256a15629b75e2d5623a564418a9685dc20ef90634d4bbcdbb"
+    },
+    {
+      "path": "libs/studio-interface/project.json",
+      "bytes": 1908,
+      "sha256": "5be034aff5b8ee611b8dd9c8ebcca28c62a972de94dc86eeac4bc9909190b4cd"
+    },
+    {
+      "path": "libs/studio-interface/src/index.ts",
+      "bytes": 232,
+      "sha256": "10dfa61f7e294e1e7ba04de8ce07102741ee2dee56a0ee207c3a4c6feb8f2aa1"
+    },
+    {
+      "path": "libs/studio-interface/stylelint.advice.config.mjs",
+      "bytes": 792,
+      "sha256": "c4610a47a1deb403d540b3df5a4a273e2832ed7adb9c8f616693e9585afd4443"
+    },
+    {
+      "path": "libs/studio-interface/stylelint.compiled.config.mjs",
+      "bytes": 24834,
+      "sha256": "9430b0ae712578e8e43d271a644aafc49ad4829c39dbe79477b7e78f4dee0830"
+    },
+    {
+      "path": "libs/studio-interface/stylelint.config.mjs",
+      "bytes": 19174,
+      "sha256": "86390f8ed455aec9b5acb1c913c292a62fa4019b2855f5dfa28035c384d21651"
+    },
+    {
+      "path": "libs/studio-interface/tsconfig.json",
+      "bytes": 741,
+      "sha256": "85378a410cadf22ae9d5f0748d70e277de93186e47d1999fea10e39d448c9a02"
+    },
+    {
+      "path": "libs/studio-interface/tsconfig.lib.json",
+      "bytes": 299,
+      "sha256": "c48ecdcae1097eb3dc486d4aad297c0f127b0736d3217e7e7f327fbdf8b115de"
+    },
+    {
+      "path": "libs/studio-socle/eslint.config.mjs",
+      "bytes": 2118,
+      "sha256": "76784e4e4b75570128bd09e0c88e56e3bab7a5d2a6431f8476f5d3d1225fd645"
+    },
+    {
+      "path": "libs/studio-socle/project.json",
+      "bytes": 958,
+      "sha256": "39336b110a204e6bc0ff4d6cd3dbef50486eb630ddaa27d484345d317a91c53d"
+    },
+    {
+      "path": "libs/studio-socle/src/cadre/frame.ts",
+      "bytes": 2435,
+      "sha256": "bc57cc5492b52ddcbe1e0e79fbeb54ea1aee8b7942282db0460d8045c54a9553"
+    },
+    {
+      "path": "libs/studio-socle/src/coque.ts",
+      "bytes": 120,
+      "sha256": "b14d35911e47a3f962e7a3cd6788067631213eda250a23f8eae206fdf712b44f"
+    },
+    {
+      "path": "libs/studio-socle/src/i18n/document-title.json",
+      "bytes": 34,
+      "sha256": "c04e579d1f287d9b31a2c1bb3c6bda5893a7d27289c7201bd32b78d348d02c4b"
+    },
+    {
+      "path": "libs/studio-socle/src/i18n/texts.state.json",
+      "bytes": 3885,
+      "sha256": "3f79511c73493d7f46b9f71197e43c8f9c51af1a1b4a47d0fffbdbd430a77f24"
+    },
+    {
+      "path": "libs/studio-socle/src/index.ts",
+      "bytes": 354,
+      "sha256": "0b2e5be36ef3353ed0c46d5a1d44c23c7850368580f7090b3684902881572b39"
+    },
+    {
+      "path": "libs/studio-socle/src/journal.ts",
+      "bytes": 628,
+      "sha256": "7f5e8755c06e2319797851232e89db2375750cadca21003692e0e582edc19ba5"
+    },
+    {
+      "path": "libs/studio-socle/src/pages/page_1111111111111111/composition/src/index.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "libs/studio-socle/src/theme/color-scheme.ts",
+      "bytes": 3873,
+      "sha256": "daa6eda3eca6759cb5f52247a1d86f5b281acc200fd9d8e9f79fc201c5855011"
+    },
+    {
+      "path": "libs/studio-socle/src/theme/theme.css",
+      "bytes": 10940,
+      "sha256": "0bc285e9980af1cffa4a6ac2ba1e637ea2422447b5d0fce36a12c5f83e6e12e3"
+    },
+    {
+      "path": "libs/studio-socle/src/theme/theme.material.scss",
+      "bytes": 14523,
+      "sha256": "4f6abf219247bae381864fab0100b2d32b432c7b4bb24a2165579ef1b3c64e74"
+    },
+    {
+      "path": "libs/studio-socle/src/theme/theme.tailwind.css",
+      "bytes": 10911,
+      "sha256": "026599da66b8c6c203c16f562240cb3982c00ded83d41ef83a14084e52268512"
+    },
+    {
+      "path": "libs/studio-socle/src/theme/theme.ts",
+      "bytes": 5015,
+      "sha256": "ab6da14532784434f366324818bd6680c5c0ccf839a73921d6a6a67d20fa5bde"
+    },
+    {
+      "path": "libs/studio-socle/testing/cadre.json",
+      "bytes": 386,
+      "sha256": "ea6b273d87d61a90d517eddc3a6da31535d1e79dd8af75f8de37a2fa9401efd4"
+    },
+    {
+      "path": "libs/studio-socle/testing/cadre.pw.ts",
+      "bytes": 497,
+      "sha256": "f43b18700ead0ac31ac12d41a5efffdd3260348166b06a7c79bde67990ffe5fa"
+    },
+    {
+      "path": "libs/studio-socle/testing/index.ts",
+      "bytes": 1296,
+      "sha256": "08585d174a7bc9d3a933b2b8c11f3963a0a740283bfac5f479162bd50262ea85"
+    },
+    {
+      "path": "libs/studio-socle/testing/pages.pw.ts",
+      "bytes": 1556,
+      "sha256": "f303a70eeba11cd18584d3cd2a1d0e149fbbeba669c31b751b442acdbb6f4935"
+    },
+    {
+      "path": "libs/studio-socle/tsconfig.json",
+      "bytes": 475,
+      "sha256": "0181997bfd3bacf6179014581b34e6fd68d5c8b62d8cc7ffeb4810448fcdc76e"
+    },
+    {
+      "path": "libs/studio-socle/tsconfig.lib.json",
+      "bytes": 299,
+      "sha256": "c48ecdcae1097eb3dc486d4aad297c0f127b0736d3217e7e7f327fbdf8b115de"
+    }
+  ],
+  "tree_sha256": "ed832ebadf64dc1dcfc3dafe0f20ff87cdfef9e493a7b98dc9b4363f7daf47bf",
+  "ownership": {
+    "schema_version": "1.0.0",
+    "workspace_id": "1ded75f544d36d553f2f554aa03fe2e302d94bb8fe6bd33e4d7a7de44d4f95a3",
+    "shell_tree_sha256": "ed832ebadf64dc1dcfc3dafe0f20ff87cdfef9e493a7b98dc9b4363f7daf47bf",
+    "publications": [],
+    "seal_sha256": "9acc0f264dea1128fc354b38d2d5e813033e3b814cb7123b794732bbe3a95a2f"
+  }
+}

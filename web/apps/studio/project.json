@@ -1,0 +1,147 @@
+{
+  "name": "studio",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/studio/src",
+  "i18n": {
+    "sourceLocale": "fr",
+    "locales": {}
+  },
+  "tags": ["type:app", "experience:citizen-web", "app:studio"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": ["bundle", "^typecheck"],
+      "defaultConfiguration": "production",
+      "configurations": {
+        "production": {},
+        "development": {
+          "command": "node .atelier/support/document-title.mjs --app studio --dist dist/apps/studio/browser --locale fr"
+        }
+      },
+      "options": {
+        "command": "node .atelier/support/document-title.mjs --app studio --dist dist/apps/studio/browser",
+        "forwardAllArgs": false
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "readyWhen": {
+        "signal": true
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "studio:bundle:production"
+        },
+        "development": {
+          "buildTarget": "studio:bundle:development"
+        }
+      }
+    },
+    "lint": {
+      "options": {
+        "config": "eslint.config.mjs",
+        "max-warnings": 0
+      },
+      "dependsOn": [
+        {
+          "target": "check-socle",
+          "projects": ["studio-socle"]
+        }
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "watch": false,
+        "runnerConfig": ".atelier/support/angular-unit-test.config.mjs",
+        "buildTarget": "studio:bundle:development"
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "studio:build",
+        "staticFilePath": "dist/apps/studio/browser",
+        "spa": true
+      },
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"]
+    },
+    "extract-i18n": {
+      "executor": "@angular/build:extract-i18n",
+      "options": {
+        "buildTarget": "studio:bundle",
+        "format": "arb",
+        "outputPath": "tmp/messages/studio",
+        "i18nDuplicateTranslation": "error"
+      }
+    },
+    "bundle": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/studio",
+        "browser": "apps/studio/src/main.ts",
+        "polyfills": ["@angular/localize/init"],
+        "tsConfig": "apps/studio/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/studio/public"
+          }
+        ],
+        "styles": [
+          "libs/studio-socle/src/theme/theme.css",
+          "apps/studio/src/boot-screen.css",
+          "apps/studio/src/styles.scss"
+        ],
+        "localize": true,
+        "i18nMissingTranslation": "error",
+        "i18nDuplicateTranslation": "error"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "750kb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "optimization": {
+            "scripts": true,
+            "styles": {
+              "minify": true,
+              "inlineCritical": false
+            },
+            "fonts": false
+          }
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "localize": ["fr"]
+        }
+      },
+      "dependsOn": ["^typecheck"]
+    }
+  },
+  "implicitDependencies": ["studio-socle"]
+}

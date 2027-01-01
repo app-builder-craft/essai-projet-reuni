@@ -1,0 +1,67 @@
+name: Garde
+# GitHub lit ce fichier sur main : une PR ne peut pas le changer pour elle-même.
+# Il ne télécharge et n'exécute rien de la PR, il lit seulement la liste de ses fichiers.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  garde:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Séparer un service et ce qui le juge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          NUMERO: ${{ github.event.pull_request.number }}
+          NOMBRE: ${{ github.event.pull_request.changed_files }}
+          SOURCE: ${{ github.event.pull_request.head.repo.full_name }}
+          TETE: ${{ github.event.pull_request.head.sha }}
+          SERVICE: . # Indiquer le même dossier que dans Verify si le service est imbriqué.
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$DEPOT/pulls/$NUMERO/files?per_page=100" | jq -s 'add // []' > fichiers.json
+          gh api "repos/$SOURCE/git/trees/$TETE?recursive=1" > arbre.json
+          # La liste des fichiers suit la PR, l'arbre suit un commit : exiger qu'ils parlent du même.
+          test "$(gh api "repos/$DEPOT/pulls/$NUMERO" --jq .head.sha)" = "$TETE"
+          jq -rn --arg service "$SERVICE" --argjson nombre "$NOMBRE" --slurpfile fichiers fichiers.json --slurpfile arbre arbre.json '
+            def local:
+              if $service == "." then .
+              elif startswith($service + "/") then ltrimstr($service + "/")
+              else empty end;
+            def juge:
+              startswith(".github/") or ([local | test("^(\\.github/|attentes/|essais/|verifier$)")] | any);
+            def contrat_mobile: [local | . == "attentes/en-service" or startswith("attentes/en-service/")] | any;
+            def liste: map(tojson) | join(", "); # un nom étrange reste sur une ligne
+            $fichiers[0] as $f | $arbre[0] as $a
+            | [$f[] | .filename, (.previous_filename // empty)] | unique as $chemins
+            | [$chemins[] | select(juge)] as $juges
+            | [$chemins[] | select((juge | not) and ([local | test("^[^/]+\\.md$") | not] | any))] as $services
+            | [$a.tree[] | select(.mode == "120000" or .mode == "160000") | .path] as $liens
+            | [$f[] | select([.filename, (.previous_filename // empty)] | any(contrat_mobile))] as $contrats
+            | [$contrats[] | select(.status != "added" and .status != "removed") | .filename] as $modifies
+            | [$contrats[] | select(.status == "removed") | .filename] as $retraits
+            | [$f[] | select(.filename | [local | test("^attentes/[^/]+\\.md$")] | any) | (.patch // "") | split("\n")[]
+               | capture("^-[ \\t]*\\|?[ \\t]*(?<id>[A-Z]{1,3}[0-9]{2,})[^|]*\\|").id] as $retirees
+            | (if ($f | length) != $nombre or $a.truncated then "refus\tListe de fichiers incomplète : la PR est trop grande pour être contrôlée." else empty end),
+              (if ($liens | length) > 0 then "refus\tLien symbolique ou sous-module interdit : \($liens | liste)" else empty end),
+              (if ($juges | length) > 0 and ($services | length) > 0
+               then "refus\tFaites deux PR, une pour le service et une pour ce qui le juge. Service : \($services | liste). Jugement : \($juges | liste)" else empty end),
+              (if ($modifies | length) > 0 then "refus\tContrats mobiles publiés à conserver tels quels : \($modifies | liste)" else empty end),
+              (if ($retraits | length) > 0 then
+                if ($retraits | length) == ($f | length)
+                then "avis\tRetrait de contrats mobiles à décider par le propriétaire : \($retraits | liste)"
+                else "refus\tRetirez les contrats mobiles dans une PR dédiée, après décision du propriétaire : \($retraits | liste)" end
+               else empty end),
+              (if ($juges | length) > 0 then "avis\tCette PR change ce qui juge les services : \($juges | liste)" else empty end),
+              (if ($retirees | length) > 0 then "avis\tAttentes retirées ou modifiées, à relire une par une : \($retirees | join(", "))" else empty end),
+              ([$services[] | select([local | . == "banc"] | any)] | if length > 0 then "avis\tLe banc dit aux essais comment lire la base, à relire avec soin : \(liste)" else empty end)
+          ' > verdict.tsv
+          while IFS=$'\t' read -r genre texte; do
+            [ "$genre" = refus ] && echo "::error::$texte" || echo "::warning::$texte"
+          done < verdict.tsv
+          ! grep -q '^refus' verdict.tsv

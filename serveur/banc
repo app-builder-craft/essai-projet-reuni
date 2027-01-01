@@ -1,0 +1,126 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")"
+umask 077
+etat=${SERVICE_BANC_DIR:-"$PWD/.banc"}
+case $etat in
+    /*) ;;
+    *) etat=$PWD/$etat ;;
+esac
+pidfile=$etat/pid
+executable=$etat/service
+
+erreur() {
+    printf '%s\n' "$*" >&2
+    exit 1
+}
+
+actif() {
+    [ -s "$pidfile" ] || return 1
+    pid=$(cat "$pidfile")
+    case $pid in
+        ''|*[!0-9]*) return 1 ;;
+    esac
+    kill -0 "$pid" 2>/dev/null
+}
+
+arreter() {
+    if actif; then
+        kill "$pid" 2>/dev/null || :
+        i=0
+        while actif && [ "$i" -lt 50 ]; do
+            sleep 0.1
+            i=$((i + 1))
+        done
+        if actif; then
+            kill -KILL "$pid" 2>/dev/null || :
+            i=0
+            while actif && [ "$i" -lt 20 ]; do
+                sleep 0.1
+                i=$((i + 1))
+            done
+        fi
+        if actif; then
+            erreur "Le service ne s'arrête pas (PID $pid)."
+        fi
+    fi
+    rm -f "$pidfile" "$etat/pret"
+}
+
+demarrer() {
+    adresse=http://127.0.0.1:$port
+    rm -f "$etat/pret"
+    trap 'arreter' EXIT
+    trap 'exit 1' HUP INT TERM
+    SERVICE_HOTE=127.0.0.1 SERVICE_PORT=$port nohup "$executable" servir --session "$duree" --pret "$etat/pret" \
+        </dev/null >"$etat/serveur.log" 2>&1 &
+    printf '%s\n' "$!" > "$pidfile"
+    i=0
+    while [ "$i" -lt 100 ] && actif; do
+        if [ -f "$etat/pret" ] && [ "$(curl --noproxy '*' -s -m 1 -o /dev/null -w '%{http_code}' -X DELETE "$adresse/sessions")" = 401 ]; then
+            "$executable" preuves "$adresse"
+            trap - EXIT HUP INT TERM
+            return
+        fi
+        sleep 0.1
+        i=$((i + 1))
+    done
+    cat "$etat/serveur.log" >&2
+    erreur "Le service ne répond pas sur $adresse."
+}
+
+# preparer vide la base : n'accepter que celle que ce banc a démarrée.
+meme_base() {
+    [ -x "$executable" ] && [ -f "$etat/reglages" ] || erreur "Démarrer d'abord le service avec banc demarrer."
+    {
+        IFS= read -r duree
+        IFS= read -r port
+        IFS= read -r ancien_hote
+        IFS= read -r ancien_port
+        IFS= read -r ancien_role
+        IFS= read -r ancienne_base
+    } < "$etat/reglages"
+    [ "$PGHOST" = "$ancien_hote" ] && [ "$PGPORT" = "$ancien_port" ] &&
+        [ "$PGUSER" = "$ancien_role" ] && [ "$PGDATABASE" = "$ancienne_base" ] ||
+        erreur "La base n'est pas celle que ce banc a démarrée."
+}
+
+commande=${1:-}
+if [ "$#" -gt 0 ]; then shift; fi
+if [ "$commande" != arreter ]; then
+    : "${PGHOST:?PGHOST doit désigner le dossier du socket PostgreSQL}"
+    : "${PGPORT:?PGPORT doit désigner le port PostgreSQL}"
+    : "${PGUSER:?PGUSER doit désigner le rôle PostgreSQL}"
+    : "${PGDATABASE:?PGDATABASE doit désigner la base PostgreSQL}"
+fi
+
+case $commande in
+    demarrer)
+        [ "$#" -eq 2 ] && [ "$1" = --session ] || erreur "Usage : banc demarrer --session secondes"
+        duree=$2
+        case $duree in ''|*[!0-9]*) erreur "Durée de session invalide." ;; esac
+        if actif; then erreur "Le service est déjà démarré."; fi
+        mkdir -p "$etat"
+        go build -o "$executable" .
+        port=${SERVICE_PORT:-8150}
+        case $port in ''|*[!0-9]*) erreur "Port invalide." ;; esac
+        printf '%s\n' "$duree" "$port" "$PGHOST" "$PGPORT" "$PGUSER" "$PGDATABASE" > "$etat/reglages"
+        demarrer
+        ;;
+    redemarrer)
+        [ "$#" -eq 0 ] || erreur "Usage : banc redemarrer"
+        meme_base
+        arreter
+        demarrer
+        ;;
+    preparer|profil)
+        meme_base
+        SERVICE_BANC=1 exec "$executable" "$commande" "$@"
+        ;;
+    arreter)
+        [ "$#" -eq 0 ] || erreur "Usage : banc arreter"
+        arreter
+        ;;
+    *) erreur "Usage : banc demarrer | preparer | profil | redemarrer | arreter" ;;
+esac

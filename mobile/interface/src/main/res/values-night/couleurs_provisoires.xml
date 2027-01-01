@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fond_provisoire">#191919</color>
+    <color name="encre_provisoire">#FFFFFF</color>
+    <color name="relief_provisoire">#363636</color>
+</resources>

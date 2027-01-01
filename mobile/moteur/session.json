@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "session-protocol",
+  "producer": { "operation_ref": { "operation_id": "entrer" } },
+  "refresh": { "operation_ref": { "operation_id": "relire-session" } },
+  "logout_operation_ref": { "operation_id": "sortir" },
+  "projection": {
+    "token_pointer": "/jeton",
+    "subject_pointer": "/personne",
+    "menu_pointer": "/menu",
+    "allowed_paths_pointer": "/chemins"
+  },
+  "menu": {
+    "label_pointer": "/titre",
+    "path_pointer": "/chemin",
+    "actions_pointer": "/actions"
+  }
+}

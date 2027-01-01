@@ -1,0 +1,224 @@
+{
+  "annonce-17": {
+    "surface": "annonce",
+    "messages": [
+      {
+        "version": "v0.9",
+        "createSurface": {
+          "surfaceId": "annonce",
+          "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+        }
+      },
+      {
+        "version": "v0.9",
+        "updateComponents": {
+          "surfaceId": "annonce",
+          "components": [
+            {
+              "id": "root",
+              "component": "Text",
+              "text": "Ouverture à 9 h"
+            }
+          ]
+        }
+      }
+    ],
+    "titre": "Annonce du studio"
+  },
+  "annonce-18": {
+    "surface": "annonce",
+    "messages": [
+      {
+        "version": "v0.9",
+        "createSurface": {
+          "surfaceId": "annonce",
+          "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+        }
+      },
+      {
+        "version": "v0.9",
+        "updateComponents": {
+          "surfaceId": "annonce",
+          "components": [
+            {
+              "id": "root",
+              "component": "Text",
+              "text": "Bienvenue au studio"
+            }
+          ]
+        }
+      }
+    ],
+    "titre": "Annonce du studio"
+  },
+  "ardoise-18": {
+    "surface": "ardoise",
+    "messages": [
+      {
+        "version": "v0.9",
+        "createSurface": {
+          "surfaceId": "ardoise",
+          "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+        }
+      },
+      {
+        "version": "v0.9",
+        "updateComponents": {
+          "surfaceId": "ardoise",
+          "components": [
+            {
+              "id": "root",
+              "component": "Text",
+              "text": "Bienvenue à l’atelier du sud"
+            }
+          ]
+        }
+      }
+    ],
+    "titre": "Ardoise du studio"
+  },
+  "reservation-lecture-18": {
+    "surface": "reservation",
+    "messages": [
+      {
+        "version": "v0.9",
+        "createSurface": {
+          "surfaceId": "reservation",
+          "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+        }
+      },
+      {
+        "version": "v0.9",
+        "updateComponents": {
+          "surfaceId": "reservation",
+          "components": [
+            {
+              "id": "root",
+              "component": "Text",
+              "text": "Tu ne peux plus réserver. Tu peux ouvrir Studio depuis le menu."
+            }
+          ]
+        }
+      }
+    ],
+    "titre": "Réserver un créneau"
+  },
+  "reservation-18": {
+    "surface": "reservation",
+    "messages": [
+      {
+        "version": "v0.9",
+        "createSurface": {
+          "surfaceId": "reservation",
+          "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+        }
+      },
+      {
+        "version": "v0.9",
+        "updateComponents": {
+          "surfaceId": "reservation",
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "etat",
+                "champ",
+                "envoyer"
+              ]
+            },
+            {
+              "id": "etat",
+              "component": "Text",
+              "text": {
+                "path": "/etat"
+              }
+            },
+            {
+              "id": "champ",
+              "component": "TextField",
+              "label": "Créneau",
+              "value": {
+                "path": "/creneau"
+              },
+              "variant": "shortText"
+            },
+            {
+              "id": "envoyer",
+              "component": "Button",
+              "child": "libelle",
+              "action": {
+                "event": {
+                  "name": "reserver",
+                  "context": {
+                    "creneau": {
+                      "path": "/creneau"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "libelle",
+              "component": "Text",
+              "text": "Réserver"
+            }
+          ]
+        }
+      },
+      {
+        "version": "v0.9",
+        "updateDataModel": {
+          "surfaceId": "reservation",
+          "path": "/",
+          "value": {
+            "creneau": "",
+            "etat": ""
+          }
+        }
+      }
+    ],
+    "titre": "Réserver un créneau"
+  },
+  "annonce-image-20": {
+    "surface": "annonce",
+    "titre": "Annonce illustrée",
+    "messages": [
+      {
+        "version": "v0.9",
+        "createSurface": {
+          "surfaceId": "annonce",
+          "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+        }
+      },
+      {
+        "version": "v0.9",
+        "updateComponents": {
+          "surfaceId": "annonce",
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "texte",
+                "illustration"
+              ]
+            },
+            {
+              "id": "texte",
+              "component": "Text",
+              "text": "Bienvenue au studio"
+            },
+            {
+              "id": "illustration",
+              "component": "Image",
+              "url": "/pages/images/lucioles.png",
+              "description": "Lucioles dans la nuit",
+              "variant": "smallFeature"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

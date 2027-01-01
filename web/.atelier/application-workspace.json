@@ -1,0 +1,637 @@
+{
+  "schema_version": "1.1.0",
+  "kind": "application-workspace-manifest",
+  "profiles": ["angular-pwa"],
+  "github_repository": "app-builder-craft/essai-projet-reuni",
+  "review_owner": "soumailakouda",
+  "identity": {
+    "prefix": "epr"
+  },
+  "quality_profile": "production",
+  "qualification": "pending",
+  "packages": {
+    "tslib": {
+      "version": "2.9.1",
+      "package_json_sha256": "7e9ccc6977540dd94f86f98d0ab9ac405cd3507ac5a2c34752498b250718366b",
+      "bin": {},
+      "group": "dependencies",
+      "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="
+    },
+    "nx": {
+      "version": "24.2.1",
+      "package_json_sha256": "55cb96562d4796fb1a9ca9290868085a10945b5da6e847e3c00f83351f18ce86",
+      "bin": {
+        "nx": {
+          "path": "dist/bin/nx.js",
+          "sha256": "21c8c83692388d2ef2617fd3da275c345742b2d2d58914c0475df8219512a439"
+        },
+        "nx-cloud": {
+          "path": "dist/bin/nx-cloud.js",
+          "sha256": "747e444b54011fb294ae996f703124447981524829d042b2cf72ba23741af6cc"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-iFJG6y3VMOceZeVaSQpf5AXYLy1VhfcO1zE50pfxsafKMw7l0/1bVV8aeODThtp4RDxHU3oWen0A7EW3koS1fQ=="
+    },
+    "typescript": {
+      "version": "6.0.3",
+      "package_json_sha256": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9",
+      "bin": {
+        "tsc": {
+          "path": "bin/tsc",
+          "sha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0"
+        },
+        "tsserver": {
+          "path": "bin/tsserver",
+          "sha256": "a088f0c3419bcb2f7b860ad42e4c9f25ead067eda70af6a10d0a7d453954aada"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="
+    },
+    "eslint": {
+      "version": "10.17.0",
+      "package_json_sha256": "be0d6d62a0a51003faec0742d50ca080f2640e5d18e843988962f2d96fa1b901",
+      "bin": {
+        "eslint": {
+          "path": "bin/eslint.js",
+          "sha256": "bb07a179294caee1175397035fef38347782cb8fbf00356ca8c6fd2c87a989fa"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ=="
+    },
+    "globals": {
+      "version": "17.15.1",
+      "package_json_sha256": "6dbb867dbd50023ffd96ddddcff7faba5c6c0226e15485bf8459713ed9ce93c4",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-F38EYmQkyFjZRJYF47oJBW7OrGX7bwqDeMJVty5FjcsaP7yxt32w+cx+4unNrLBwfkGTiyDu1S+cHj+/ZL+7gQ=="
+    },
+    "@eslint/js": {
+      "version": "10.0.1",
+      "package_json_sha256": "866d0fa98ddf79c7d2c0a9865a330f9ba1a415877407b1859223a84fea84bf68",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-zeR9k5pd4gxjZ0abRoIaxdc7I3nDktoXZk2qOv9gCNWx3mVwEn32VRhyLaRsDiJjTs0xq/T8mfPtyuXu7GWBcA=="
+    },
+    "typescript-eslint": {
+      "version": "8.77.0",
+      "package_json_sha256": "5f56b74d14747cee4b6781558ca27b2785fb6265fe7b7227120910a6f1443287",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-OgpdWVYhYBTY3CTyfe6Wluttp/IMRrwh3SYrn8LUVhBxOfIK/1Jcdu000NXJnEhamyzYF8qCu20VOhXAiEXhng=="
+    },
+    "@nx/eslint": {
+      "version": "24.2.1",
+      "package_json_sha256": "c6e6068ccc4817d8a6a1bcd40bc3ffdeb55a27a0b5cda9f488808259235a67ce",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-m/EyoSbB2aApLQz08OF2HzbbvAQDbz+/mza8IrZhMzWpGiD5lOIszpD/4GU5JXWrsIpHlGcNlpmDWm9BHePGXg=="
+    },
+    "@nx/eslint-plugin": {
+      "version": "24.2.1",
+      "package_json_sha256": "9bd9fd6ec2eb1c8d3ed44502e14d1afb792ef87cbcec7fc484205529314680a1",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-Y2+9mLQbEjGF+j44w9X5G7p4kZmCi06fJ6hW4RCggrhWxMmp2ygzBuUMa0lRAgMxqE34iWZffekVU9bu32WgSQ=="
+    },
+    "@nx/web": {
+      "version": "24.2.1",
+      "package_json_sha256": "061e6d37878b8f472f13adc12a4dfa97085b6d6a8980b7bace958e6cd39c3b06",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-GZSA7an+8uSMUmbucC9yryQPlgqleVmwV+E4Oo17m+jrgCzQNGq7V/xD/RxX+4KcPcLOPe0lYu8wj98r2BHPbg=="
+    },
+    "prettier": {
+      "version": "3.10.3",
+      "package_json_sha256": "d291b75aa430ca223d29c5e66bcf691300208f002eca3ce9c8255870109d171e",
+      "bin": {
+        "prettier": {
+          "path": "bin/prettier.cjs",
+          "sha256": "9fe2ddfe1e45b37300579ec494ae46e41432331682534e69c66515ac91161a63"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="
+    },
+    "stylelint": {
+      "version": "18.3.0",
+      "package_json_sha256": "ff06519f8af6287e6692fe5c36006d69effb45c960e14a47fca8d4b8b922f615",
+      "bin": {
+        "stylelint": {
+          "path": "bin/stylelint.mjs",
+          "sha256": "fff129a9fdd70eea1aaa609c42277622bf5bbbac228e54d22858d3324eada025"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-fcsBqord5OCCGr++dbfhKoa2UIwSnxJOqzRAb6IREBJJRKs3h7kS5JzhgnYOJxh0wXvS2wh1LXIdumdSPsktbw=="
+    },
+    "@playwright/test": {
+      "version": "1.66.1",
+      "package_json_sha256": "cf16f20479dbf56ae0527d71e1154cb3fe3c57e02df05e54246339d44eb7b952",
+      "bin": {
+        "playwright": {
+          "path": "cli.js",
+          "sha256": "79e23e6a249176295b8490567daa7717448a75866d6ea6f6b296ff3d23305c69"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA=="
+    },
+    "axe-core": {
+      "version": "4.14.1",
+      "package_json_sha256": "dfa850050afad33744b89076848d905e2c60a6915e650e054bf038544930f6e0",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ=="
+    },
+    "eslint-plugin-playwright": {
+      "version": "2.12.3",
+      "package_json_sha256": "a6b39c14eb83140339bbbc66466b9d950422bbbf3c6949e0e60e9c22b557903b",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-aMDg5uFL7NMf1Ej4xVI9NdJGcS1dbOpPJ/OgkjAnuJI0IgW0hYjV7o2S/mC1Ob5hBw5Bz7qOz5FoUiz6OF//nA=="
+    },
+    "vitest": {
+      "version": "5.1.2",
+      "package_json_sha256": "4ab798164ae44d6b02122c37d9b3b86a3ffb3dc8ab96dff7eb8df9db4d1162e5",
+      "bin": {
+        "vitest": {
+          "path": "vitest.mjs",
+          "sha256": "39db22f579acf5639bbb17a261408debbde03f4692c0c439e77e7f13aeba74d6"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw=="
+    },
+    "@vitest/eslint-plugin": {
+      "version": "1.6.29",
+      "package_json_sha256": "371dc193e101628f66380134697e4ee6d75c51a855ea0f579c6cf811375a9785",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-nojyFLAi37+aRzr7S4bQwi5fTygSxxf+FrqZukMRk3xaEUf+hBHgjQfqb/2J3nsAa1bXmPe025SyCSHAr7wPaQ=="
+    },
+    "jsdom": {
+      "version": "31.3.0",
+      "package_json_sha256": "a97342f08455b72b5a1bb35cb1b6a7544c14b42f5a772ad032afef1ac8f961cb",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-hyf2HAV7ephSEDFJmJDEgNqPb303dTULcAgSJWnbNMzSd1Rcaj/CNZ6NUKnA3b59WvlMnq4jufTJ1x9TNY1fmQ=="
+    },
+    "sass": {
+      "version": "1.108.2",
+      "package_json_sha256": "25de6e707b2b2d2071e657fa51fff75aba5a1b050bbeef214267bc0a22c044c6",
+      "bin": {
+        "sass": {
+          "path": "sass.js",
+          "sha256": "fd4c58f7e82fde63bcb26b7a2f9a2952cbfb1d03cc189c06cce5738fd69490ca"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-kugK8djotnG9HQRPTOf36asKYlxg8rWWsNLYHOgWDIVOiZQqlRfKBgF4XXM6kfw146kIDMvm57B4GIkvDSyTzA=="
+    },
+    "@types/node": {
+      "version": "26.6.12",
+      "package_json_sha256": "9eab4919b1cf31cd5ba383ae33b74583fde83e05a93a5a7a0536391047bb158a",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="
+    },
+    "@angular/common": {
+      "version": "22.3.4",
+      "package_json_sha256": "8cbb1bea0fe0b42cfe2eebe75bdcc76deb00b41c0738027edf3525898d39ddac",
+      "bin": {},
+      "group": "dependencies",
+      "integrity": "sha512-nivKOQs7Pq7uGhhGm06C8lgGxsbHHXocwNoMLnFeQwgMgr32oIvDyHBW06EOA31L1SDnea3a6mRbFWW4wo0n1A=="
+    },
+    "@angular/compiler": {
+      "version": "22.3.4",
+      "package_json_sha256": "528b1282aaf1b90832790cd1acaaffb5fd6d823d3f47acfe700ef07080fa4b96",
+      "bin": {},
+      "group": "dependencies",
+      "integrity": "sha512-CRW1Ce7HFJzW35JHdK5YDwbvKN8I3sFs8liGN/eAWVqqWr9goCDKGRm6TRtRlmTHWNJhfsjkBhGDKIF9hM8prQ=="
+    },
+    "@angular/core": {
+      "version": "22.3.4",
+      "package_json_sha256": "000045efbd2ddb753e664e97e90f3593df8577592ea6ea1028a42c33097f02ea",
+      "bin": {},
+      "group": "dependencies",
+      "integrity": "sha512-j6TCDtgMzSEir749yvJocIWK/x+OEPDrdZ2gCTO/NLeMydH35if78ozgUIMMFO6s6HcFFK+i2XbGsfLBORTDjg=="
+    },
+    "@angular/localize": {
+      "version": "22.3.4",
+      "package_json_sha256": "f6b0c8721b74ed20db5cb71497507ca555020e929f19bed96a919791ac48461c",
+      "bin": {
+        "localize-translate": {
+          "path": "tools/bundles/src/translate/cli.js",
+          "sha256": "be3c519878a8b84ba7699a8e1962a7b7af83a8fb3c60cdb33b96f35806a5ed1b"
+        },
+        "localize-extract": {
+          "path": "tools/bundles/src/extract/cli.js",
+          "sha256": "3d3ee503ca4434ef3fa8b3a03cfd44fb274979ff017eef547f12e357c311ca9e"
+        },
+        "localize-migrate": {
+          "path": "tools/bundles/src/migrate/cli.js",
+          "sha256": "f86dce88e93cc3e7d2dff5ee96be4601ea68019bea57dd60133d3bdc0fe500f3"
+        }
+      },
+      "group": "dependencies",
+      "integrity": "sha512-4Uw4szvE2MG3SUrMuu/Mw//5Ei7MAfAz2a8GinPGrAK9tS7hyEHpXCjy0WQDQqnMJTwDjnXMRS8niak3oTonuQ=="
+    },
+    "@angular/platform-browser": {
+      "version": "22.3.4",
+      "package_json_sha256": "9acff36d80c9b67dc7f4686eb98c726dd863ef5ebc842347454639613d4d552f",
+      "bin": {},
+      "group": "dependencies",
+      "integrity": "sha512-TUjE3rK+EgT1CGTRGcRtoQuFoge/SSdqWFUa/eAje4HU7I5bap8GdSaHlDB5ja2TeB/AqcJ/o2+tofAQD588Tw=="
+    },
+    "@angular/router": {
+      "version": "22.3.4",
+      "package_json_sha256": "edc8f0c2bf1ec18387c28a27e499deab229213dcead31d3e7d120d70b568b8d7",
+      "bin": {},
+      "group": "dependencies",
+      "integrity": "sha512-lUQV6dlhjk4yuEjraTLYtLl9ts/mMM1B9D/OscEFdajcysGDPC1S1Tme78PmC0kaVo837tKBJjnLmiqjQy/aBg=="
+    },
+    "rxjs": {
+      "version": "7.8.2",
+      "package_json_sha256": "2399f5d968d1d693ecd206e7972fd26cb7e3daa45931ecc12202b3a924be38b7",
+      "bin": {},
+      "group": "dependencies",
+      "integrity": "sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA=="
+    },
+    "@angular/build": {
+      "version": "22.3.2",
+      "package_json_sha256": "d069dfb560bb1335fafffc115dfe6a7d4f463dff40d81d5cbf0fc094cdafe4bb",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-K23zzJaXbW9+4xNd/oax5D82yfELwOe/Wbz1vtZqqMugBveVoZ0oqVwsDjogL3BazNa8ULeKgCDBx83elcUdPg=="
+    },
+    "@angular/compiler-cli": {
+      "version": "22.3.4",
+      "package_json_sha256": "24f972feb6cf473861c2f62bbb4a715a3f6754ca006d56a767cbe803dfaa27da",
+      "bin": {
+        "ngc": {
+          "path": "bundles/src/bin/ngc.js",
+          "sha256": "d7528de877c109f1df31aa353bf3d2ac7133ad23d21964cb3bc9896348b2ef73"
+        },
+        "ng-xi18n": {
+          "path": "bundles/src/bin/ng_xi18n.js",
+          "sha256": "7c60bb365868481ae7024589f848abda41443d74d51cf9d974573cb5aa57ced0"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-XKdPDdLgSh93nMfvn91OdvMppUfsVFjXa+TqYc6a1JWKUfe/wOT3jOBwytBOsIUFXpqdm2AQzaxuuXJgfP/JFQ=="
+    },
+    "angular-eslint": {
+      "version": "22.9.0",
+      "package_json_sha256": "5ca817a474e2cc227e779708fb990fd3b068992f8f19dd3abf7436602aec8ee8",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-g19iSBbeV18ExWKhj31j1pjPdFMm4qAeAB3XRkV+MnsggH16YjI+nm48mcE7c6oGjrIPuSm3efYmjRB2DHBqUA=="
+    },
+    "@angular-devkit/core": {
+      "version": "22.3.2",
+      "package_json_sha256": "fd0d04bd4b88d0a23bf35bb1fbfae09d8b44cee2d9836f634018d3b3d6f575a3",
+      "bin": {},
+      "group": "devDependencies",
+      "integrity": "sha512-rW1EeSbNgwbGYImQ0VKjDzYrgUyYRoWwT40brQa0k7WMFZgtpSsHkI9YX9NuNTp3/BfNkIA3unXjc3UCz5Q10A=="
+    },
+    "@angular-devkit/architect": {
+      "version": "0.2203.2",
+      "package_json_sha256": "abe0c75caf3f3e998edb5e44888f5ecb8f8facac64fc75eea1d64fc6e54613c3",
+      "bin": {
+        "architect": {
+          "path": "bin/cli.js",
+          "sha256": "907ed0a3f5d8b8683c020b1bd9b2af7897ee925ae8ce4e770a94ce5497277a4a"
+        }
+      },
+      "group": "devDependencies",
+      "integrity": "sha512-son/ucN5XsptpxPBe1KwPgGliA42RVsauiJB/SJdKOZOSGWufCnVuBfvpjy/iSJdeKO5QyLxuEGgsSCMhIvhfA=="
+    }
+  },
+  "overrides": {
+    "fast-uri": "^4.1.5",
+    "undici": "^8.14.1",
+    "vite": "^8.4.6",
+    "eslint": "10.17.0"
+  },
+  "dependency_closure_sha256": "4a710a9f0e7530b9bb6819c084ded4c62733714d600843efe30dd78183db390d",
+  "files": [
+    {
+      "path": ".atelier/support/angular-unit-test.config.mjs",
+      "bytes": 315,
+      "sha256": "95021f9c9ff2cc247f6fff10a851f5de971eb523fdecbaf8933332b372152b1f"
+    },
+    {
+      "path": ".atelier/support/browser-smoke.mjs",
+      "bytes": 3949,
+      "sha256": "19efb64b5246bccc49b13c33400051ae0320a7a73c04ff160385237217be1529"
+    },
+    {
+      "path": ".atelier/support/check-interface-styles.mjs",
+      "bytes": 9092,
+      "sha256": "96edfe668568f0e7671ef481637de354093a684154f6275f747c3f00cee0f171"
+    },
+    {
+      "path": ".atelier/support/check-messages.mjs",
+      "bytes": 3797,
+      "sha256": "d8e50a89bb8ee8f707f47619e7c22e9fe6e5559459f74aff6ffd42678e155b3e"
+    },
+    {
+      "path": ".atelier/support/check-socle.mjs",
+      "bytes": 5084,
+      "sha256": "b4478c5463438532b1e1d9f98a52b0fae415b3842c0f7ba3de19ee745ca06fb8"
+    },
+    {
+      "path": ".atelier/support/check-versions-atelier.mjs",
+      "bytes": 2324,
+      "sha256": "c8fc3709306f25dd2275a2cb4df43ec798536ac69a2d3b01efeba9fa2e6bb036"
+    },
+    {
+      "path": ".atelier/support/check-workspace.mjs",
+      "bytes": 28566,
+      "sha256": "211a8d327dca603a1e0b64aa5090c537710ac29442ed2be10cc584b12edab3fb"
+    },
+    {
+      "path": ".atelier/support/document-title.d.mts",
+      "bytes": 121,
+      "sha256": "91ff58d3f7120fd21b535b4c75a5cfc63cfe2c91fc6e029480a908e9cab936f2"
+    },
+    {
+      "path": ".atelier/support/document-title.mjs",
+      "bytes": 3291,
+      "sha256": "d340b969fbcf76000ef1cb74ea2254f926a85cfddb6081d655706a11a84fae1d"
+    },
+    {
+      "path": ".atelier/support/eslint-angular-pwa.mjs",
+      "bytes": 137082,
+      "sha256": "35b41a23c3b4aa15c72b1ebc7b8fc131e2b8d44f2fe11ba37092352928fc0930"
+    },
+    {
+      "path": ".atelier/support/gitleaks-release.json",
+      "bytes": 390,
+      "sha256": "5c4228c6dfa3b656b19473560ca0c84449a02951bbd71463a4a9191b4ed5efcb"
+    },
+    {
+      "path": ".atelier/support/hooks/pre-push",
+      "bytes": 112,
+      "sha256": "9e0b74d454e1480200e8c852183364c13a8f578ee6e5e3cad78a79e4a642021c"
+    },
+    {
+      "path": ".atelier/support/pages/browser-checks.mjs",
+      "bytes": 6778,
+      "sha256": "d6850ac7a0aff4045c4407e5b02977bb0286b1d9d5946e0a31270b86b0dba786"
+    },
+    {
+      "path": ".atelier/support/pages/browser-network.mjs",
+      "bytes": 3949,
+      "sha256": "11628e14dc9662b61d274b4dfc9f026fcdd81d38822c88331907e1da1b2375a4"
+    },
+    {
+      "path": ".atelier/support/pages/fautes.mjs",
+      "bytes": 11684,
+      "sha256": "b3e5c71fbe370973321a33b8a9a2ef464b551f79ce6cc7b779c583306497e870"
+    },
+    {
+      "path": ".atelier/support/pages/fixture.mjs",
+      "bytes": 10438,
+      "sha256": "f29ddb719455d668659d09e59e455a0e0dec27248b1945896d51bbd8bf01349c"
+    },
+    {
+      "path": ".atelier/support/pages/frame-data.mjs",
+      "bytes": 2725,
+      "sha256": "b8d1f0879f5c0b41028326fbe3f1398bca68e9883c14859e887258d38ae95087"
+    },
+    {
+      "path": ".atelier/support/pages/frame-service.mjs",
+      "bytes": 14880,
+      "sha256": "a2cda50c7f3c2fd61b40c0de597930846a274fbb05febe203acd632b60771074"
+    },
+    {
+      "path": ".atelier/support/pages/frame.mjs",
+      "bytes": 9525,
+      "sha256": "dc49a1265ccf62ccf3bd58974dbbee5fdc5936aeb846bd8c1f95d1871efc6e81"
+    },
+    {
+      "path": ".atelier/support/pages/journey-policy.mjs",
+      "bytes": 8363,
+      "sha256": "fc0950c3f83ac5aec95f07d34819d01e4adefdade69c932c6cc8963b956d41a4"
+    },
+    {
+      "path": ".atelier/support/pages/journey.mjs",
+      "bytes": 6274,
+      "sha256": "7c233423dfe70b06397d0a895112e7400d6a8b6c2ea5cc2df43f7d007e33c20e"
+    },
+    {
+      "path": ".atelier/support/pages/matrix-browser.mjs",
+      "bytes": 4721,
+      "sha256": "da4e606827211a4e24741b3cb0f0883225c251dea25ab64ea894bb137a0a518d"
+    },
+    {
+      "path": ".atelier/support/pages/matrix.mjs",
+      "bytes": 5097,
+      "sha256": "ab309ad92c3b829f224a51ce9ed2673f95add8e83366c9893046d2c00af904eb"
+    },
+    {
+      "path": ".atelier/support/pages/product.mjs",
+      "bytes": 6300,
+      "sha256": "efaf8c99fea266843c683594fbc1f7fa77bb03893d1e3072572e04c1b405628b"
+    },
+    {
+      "path": ".atelier/support/pages/read-data.mjs",
+      "bytes": 1652,
+      "sha256": "ac6740abc2924d6eefb47534e7a8e33ca3b65d1ed4984acb2e3902dc8dd32946"
+    },
+    {
+      "path": ".atelier/support/pages/read-plan.mjs",
+      "bytes": 15828,
+      "sha256": "17acba7962a66fe23e51513b11377567ce96c771e2c9d3f6e0a041abdf991abb"
+    },
+    {
+      "path": ".atelier/support/pages/reporter.mjs",
+      "bytes": 6447,
+      "sha256": "02dc7b56cdb734e097a2c6869daa5b6a17987b652e677648e9d0720d21de7237"
+    },
+    {
+      "path": ".atelier/support/pages/run.mjs",
+      "bytes": 848,
+      "sha256": "1e11bac7987dc14aa1a85bb4fa1ef68f5472e10c5185c470eaf0e351197defe6"
+    },
+    {
+      "path": ".atelier/support/pages/session-example.mjs",
+      "bytes": 2921,
+      "sha256": "5d25e7d1c6914866631925d96cce506257688489676038dd7c5c60d80dd72980"
+    },
+    {
+      "path": ".atelier/support/pages/session.mjs",
+      "bytes": 6576,
+      "sha256": "8adf93b6c598d1bd8a3a457d76a9e35079552abe4cdd039445ad69037d6fafc4"
+    },
+    {
+      "path": ".atelier/support/pages/setup.mjs",
+      "bytes": 948,
+      "sha256": "ab5d2d5f6489b87b216524c80323a008b0d3d0d7ecc4f30cb79746ec5ffbb5b4"
+    },
+    {
+      "path": ".atelier/support/pages/simulator.mjs",
+      "bytes": 6470,
+      "sha256": "67a39673b477caa9c887f98d87ff9bca7008bb7e3eb97b56b047861978861950"
+    },
+    {
+      "path": ".atelier/support/pages/synthesize-contract.mjs",
+      "bytes": 5939,
+      "sha256": "27ead67aee13fab31cad7ef26f0705ad622897df4fe610f5961a02c088eeb9f1"
+    },
+    {
+      "path": ".atelier/support/pages/verdict.mjs",
+      "bytes": 1441,
+      "sha256": "e90c4d0d52a13831c960dbb4a1e3ec128f32c27bf5e196e46b6b616e172cb889"
+    },
+    {
+      "path": ".atelier/support/pages/writing-inventory.mjs",
+      "bytes": 4658,
+      "sha256": "4f5c868b4b73da54acab08e14a9ed39a15e874b756d6afa702848a3c76492ceb"
+    },
+    {
+      "path": ".atelier/support/pages/writing.mjs",
+      "bytes": 2630,
+      "sha256": "09943498c24ee27aacadf90197c782dc7c49dfb94c47b6b9f084f96fb8f3b236"
+    },
+    {
+      "path": ".atelier/support/regles-ecran.md",
+      "bytes": 23414,
+      "sha256": "19528a33a7feeb5411e25f11d3d489dabdb055624be5e0573786e6ed4808eb4c"
+    },
+    {
+      "path": ".atelier/support/scan-history.mjs",
+      "bytes": 9421,
+      "sha256": "879709cd102d1abec92f1fcb55af73ea13447118ca69dccbc972eb86ff6c7aec"
+    },
+    {
+      "path": ".atelier/support/verify.mjs",
+      "bytes": 2733,
+      "sha256": "f4f0ee391498527a23ecfe4e68bc625c0cd9dacba8f354621fedfd1d452bbcf3"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "bytes": 17,
+      "sha256": "f9eefe776408a8ed3d063150e4e415f1439bd807b0d0f0042996ecf2392e3599"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "bytes": 3816,
+      "sha256": "45d71a8c6dd28ac7e5dd26ae4cefadee64e182a6476e8a2b6ee5e2db0bd15089"
+    },
+    {
+      "path": ".github/workflows/versions-atelier.yml",
+      "bytes": 1584,
+      "sha256": "5928012c1de818a6a8987c740bc863f2624aff18358820007648239541571cab"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 202,
+      "sha256": "0c37ed0e739c256986198a5ca75be7a2db7c24db290513b8c25d637bc47b10a3"
+    },
+    {
+      "path": ".gitleaks.toml",
+      "bytes": 27,
+      "sha256": "27630a96d6c55755cc37620f3933d5cab94b1eb78a726a32e11212972525d76e"
+    },
+    {
+      "path": ".nvmrc",
+      "bytes": 8,
+      "sha256": "a2e342fda451679eb902477294d81cbdaef188031853e42712fae1fb563de4d9"
+    },
+    {
+      "path": ".prettierignore",
+      "bytes": 153,
+      "sha256": "606ccd3a0eed0a0cd27ea563c05ed4f3574ae6aa036621599f1d216627f13f66"
+    },
+    {
+      "path": ".prettierrc.json",
+      "bytes": 527,
+      "sha256": "b1f3cc8d4e8e8c5d2a68f5eb1e1e5da18813b79163ecaf5fd0f04455a008f940"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 5395,
+      "sha256": "f06a5fae04dd0e6ce6f55ab58be3d2d605fcd167d0b028965d76f2f83e926fb3"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "bytes": 38868,
+      "sha256": "9afda66be1d653fca0264f46dd5168f6512350939be0ad60ea9cebd7610e3f92"
+    },
+    {
+      "path": "nx.json",
+      "bytes": 785,
+      "sha256": "7d23c50d2f68a5d7d693b42b1e93bfb583565781dc725a3002563c58a18f23db"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2112,
+      "sha256": "20f146e55f6be0f064f715bb47d6f20ecbcef935fe25ba808b2827cbd423ef17"
+    },
+    {
+      "path": "playwright.config.ts",
+      "bytes": 958,
+      "sha256": "456f5402739d46f36b57f8cd8d4a2caf0af12eb94f4c5830e377188ca4b48f18"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1200,
+      "sha256": "334ed697920a2d31757ed039dc29c364dd7b53ab97f5545fe7d28910ec298a66"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "bytes": 696,
+      "sha256": "4035cdee0f3697d87c15805a07112527c450551986e865a6c501da15dec652ef"
+    },
+    {
+      "path": "tsconfig.e2e.json",
+      "bytes": 531,
+      "sha256": "14c71d6c364d334865e1b4564f4aa7e65432be407713a5e6beeb0a7e14cbed54"
+    }
+  ],
+  "dependency_deviations": [
+    {
+      "parent": "@angular/build",
+      "identity": "@angular/build@22.3.2",
+      "field": "dependencies",
+      "name": "vite",
+      "requested": "8.3.8",
+      "resolved": "vite@8.4.6",
+      "reason": "override",
+      "effective_requested": "^8.4.6",
+      "parent_sha256": "f0ccd77536413af58147d8f3821c48d7df20c270713d136eb2f90be9f0e31aca",
+      "child_sha256": "0d6823b3df878c9b7e1d29668c932e92513d8d3abf87782a0211469b5be78505"
+    },
+    {
+      "parent": "ajv",
+      "identity": "ajv@8.20.0",
+      "field": "dependencies",
+      "name": "fast-uri",
+      "requested": "^3.0.1",
+      "resolved": "fast-uri@4.2.1",
+      "reason": "override",
+      "effective_requested": "^4.1.5",
+      "parent_sha256": "6d4df8c9b8c871c9928b9aae3e5d8cd902650b596af0ddf2d0bcae29f319230d",
+      "child_sha256": "7ac014821417c9a763990d2e0a295ab3ddeee46e0f1cc9eeaaa2c3934ff5f916"
+    },
+    {
+      "parent": "nx",
+      "identity": "nx@24.2.1",
+      "field": "dependencies",
+      "name": "undici",
+      "requested": "7.30.1",
+      "resolved": "undici@8.14.1",
+      "reason": "override",
+      "effective_requested": "^8.14.1",
+      "parent_sha256": "ed39124a1b4717502270f400c78629e7a83816fd80e1a3041ab6a792e81fba85",
+      "child_sha256": "6faf0d399da6fa62b944d969c1d2852f72f2c70c787c3a885b705c9814856119"
+    }
+  ],
+  "directories": ["apps", "descriptions"],
+  "workspace_id": "1ded75f544d36d553f2f554aa03fe2e302d94bb8fe6bd33e4d7a7de44d4f95a3"
+}

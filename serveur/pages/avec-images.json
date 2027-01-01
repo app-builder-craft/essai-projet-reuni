@@ -1,0 +1,42 @@
+{
+  "annonce-image-20": {
+    "candidat": {
+      "surface": "annonce",
+      "titre": "Annonce illustrée",
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "annonce",
+            "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "annonce",
+            "components": [
+              { "id": "root", "component": "Column", "children": ["texte", "illustration"] },
+              { "id": "texte", "component": "Text", "text": "Bienvenue au studio" },
+              {
+                "id": "illustration",
+                "component": "Image",
+                "url": "/pages/images/lucioles.png",
+                "description": "Lucioles dans la nuit",
+                "variant": "smallFeature"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "politique": {
+      "surface": "annonce",
+      "actions": {},
+      "valeurs": [],
+      "client": "nord",
+      "depuis": 20,
+      "droit": true
+    }
+  }
+}

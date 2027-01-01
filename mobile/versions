@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+exec ./gradlew --init-script gradle/versions.init.gradle.kts \
+    :dependencyUpdates --revision=release --reject-pre-releases --gradle-release-channel=current \
+    --refresh-dependencies --console=plain --no-daemon

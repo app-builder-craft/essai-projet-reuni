@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+catalogue=gradle/libs.versions.toml
+verrou=interface/gradle.lockfile
+empreintes=gradle/verification-metadata.xml
+fichiers=("$catalogue" "$verrou" "$empreintes")
+declaree=$(sed -n 's/^atelier = "\([^"]*\)"$/\1/p' "$catalogue")
+version=${1:-$declaree}
+if (( $# )); then shift; fi
+[[ $version =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-essai\.[1-9][0-9]*)?$ ]] ||
+    { echo 'Version attendue : X.Y.Z.' >&2; exit 2; }
+[[ -n $declaree ]] || { echo "Version de l’atelier absente du catalogue." >&2; exit 2; }
+depot=${ATELIER_DEPOT:-https://github.com/app-builder-craft/atelier-mobile/releases/download}
+case "$depot" in
+    https://github.com/app-builder-craft/atelier-mobile/releases/download|http://127.0.0.1:*|file:///*) ;;
+    *) echo "Dépôt Ivy inattendu : $depot" >&2; exit 2 ;;
+esac
+
+mkdir -p .gradle
+operation=.gradle/actualisation-atelier
+mkdir "$operation" 2>/dev/null ||
+    { echo "Une actualisation est déjà en cours ($operation)." >&2; exit 1; }
+travail=
+termine=0
+restaurer() {
+    if [[ $termine == 0 && -n $travail && -f $travail/sauvegarde ]]; then
+        for fichier in "${fichiers[@]}"; do
+            if [[ -f $travail/$fichier ]]; then
+                cp -- "$travail/$fichier" "$fichier"
+            else
+                rm -f -- "$fichier"
+            fi
+        done
+    fi
+    if [[ -n $travail ]]; then rm -rf -- "$travail"; fi
+    rmdir "$operation"
+}
+trap restaurer EXIT
+trap 'exit 1' HUP INT TERM
+travail=$(mktemp -d)
+mkdir -p "$travail/gradle" "$travail/interface"
+for fichier in "${fichiers[@]}"; do
+    if [[ -f $fichier ]]; then cp -- "$fichier" "$travail/$fichier"; fi
+done
+
+# Pour un même numéro, garder les empreintes approuvées, même si le dépôt est indisponible.
+if [[ $version != "$declaree" || ! -f $empreintes ]] ||
+    ! grep -Fq "name=\"fabrication\" version=\"$version\"" "$empreintes"; then
+    curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 \
+        "$depot/v$version/verification-metadata.xml" -o "$travail/nouvelles" ||
+        { echo "Livraison v$version absente ou dépôt Ivy inaccessible ($depot)." >&2; exit 1; }
+    grep -Fq "name=\"fabrication\" version=\"$version\"" "$travail/nouvelles" ||
+        { echo "Livraison v$version incomplète ou inattendue." >&2; exit 1; }
+fi
+touch "$travail/sauvegarde"
+if [[ -f $travail/nouvelles ]]; then cp -- "$travail/nouvelles" "$empreintes"; fi
+VERSION_ATELIER=$version perl -i -pe 's/^atelier = ".*"/atelier = "$ENV{VERSION_ATELIER}"/' "$catalogue"
+./gradlew --no-daemon --console=plain --dependency-verification strict \
+    :interface:verrouiller --write-locks "$@"
+termine=1
+printf 'Atelier %s → %s\n' "$declaree" "$version"
+for fichier in "$catalogue" "$verrou"; do
+    [[ -f $fichier ]] || continue
+    ancien=$travail/$fichier
+    if [[ ! -f $ancien ]]; then ancien=/dev/null; fi
+    diff -u "$ancien" "$fichier" || [[ $? == 1 ]]
+done
+printf 'Relisez le verrou et les empreintes, puis lancez ./verifier.\n'

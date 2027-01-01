@@ -1,0 +1,36 @@
+{
+  "name": "studio-socle",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/studio-socle/src",
+  "prefix": "app",
+  "tags": ["layer:socle", "app:studio"],
+  "targets": {
+    "lint": {
+      "options": {
+        "config": "eslint.config.mjs",
+        "max-warnings": 0
+      }
+    },
+    "check-socle": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node .atelier/support/check-socle.mjs --app studio"
+      }
+    },
+    "check-messages": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node .atelier/support/check-messages.mjs --app studio"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js -p tsconfig.lib.json --noEmit",
+        "cwd": "libs/studio-socle"
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<verification-metadata xmlns="https://schema.gradle.org/dependency-verification">
+   <configuration>
+      <verify-metadata>true</verify-metadata>
+      <verify-signatures>false</verify-signatures>
+      <trusted-artifacts>
+         <trust group="(?!io\.github\.app-builder-craft(?:\.|$)).+" regex="true" reason="Empreintes des seuls composants de l’atelier" />
+      </trusted-artifacts>
+   </configuration>
+   <components>
+      <component group="io.github.app-builder-craft" name="socle" version="0.1.0">
+         <artifact name="socle-0.1.0.jar">
+            <sha256 value="0f5e56f8365166070ddbae619863f6220197fe6b825c8641e93ff4e1848fc7b5" />
+         </artifact>
+         <artifact name="socle-0.1.0.module">
+            <sha256 value="66ecd1ab9db2ac554da9f1f5dfb139e3396268a301b4805c7373022c3e47aa65" />
+         </artifact>
+         <artifact name="socle-0.1.0-sources.jar">
+            <sha256 value="09480f7c35972cd6045bda4465bef851b271455f92d76686cb876449f87cc2f6" />
+         </artifact>
+      </component>
+      <component group="io.github.app-builder-craft" name="android" version="0.1.0">
+         <artifact name="android-0.1.0.aar">
+            <sha256 value="5675a9070fcd00e642f47a7006608d858d3a36d5ba42b33548288861502c7f6d" />
+         </artifact>
+         <artifact name="android-0.1.0.module">
+            <sha256 value="9a160d9475b167b096107e5d2b37caf0a868cb0fa2fcb795e568643ac66a7b24" />
+         </artifact>
+         <artifact name="android-0.1.0-sources.jar">
+            <sha256 value="88560d84c3a0bcbe8e9af9aa8f16abde818438fe77822ac6146844046e960572" />
+         </artifact>
+      </component>
+      <component group="io.github.app-builder-craft" name="pages-a2ui" version="0.1.0">
+         <artifact name="pages-a2ui-0.1.0.aar">
+            <sha256 value="27ea60e1215c60dde991e3967553dc25b0b5b7026c33a2b58193010654eb076b" />
+         </artifact>
+         <artifact name="pages-a2ui-0.1.0.module">
+            <sha256 value="94a21a5f4672f4d12152b3ec841be3928281a0f54013e38070e6751bf733a1ce" />
+         </artifact>
+         <artifact name="pages-a2ui-0.1.0-sources.jar">
+            <sha256 value="856f7364d239e4e31943b09edae9940ef01e2338465deb2a8572d90521b2bf8f" />
+         </artifact>
+      </component>
+      <component group="io.github.app-builder-craft" name="pages-divkit" version="0.1.0">
+         <artifact name="pages-divkit-0.1.0.aar">
+            <sha256 value="fe97fcf5ae1a02249ad671517a223376ae9e459db0f5e50a9fce15c38eddae22" />
+         </artifact>
+         <artifact name="pages-divkit-0.1.0.module">
+            <sha256 value="5cc922336dd7b7b5b51d446b30ef95a92a4c2ade3235914b05ce2e23eb59ad21" />
+         </artifact>
+         <artifact name="pages-divkit-0.1.0-sources.jar">
+            <sha256 value="7de7dcb05c25b59ac8e415eb9b7eca76a14e6c9aef5b4f22b5225996a23977f3" />
+         </artifact>
+      </component>
+      <component group="io.github.app-builder-craft" name="fabrication" version="0.1.0">
+         <artifact name="fabrication-0.1.0.jar">
+            <sha256 value="6bc8ff5ce2c6e2c0fc8102e25a29d6e3c3e6ee9b8f0922d543946f6f183eaf05" />
+         </artifact>
+         <artifact name="fabrication-0.1.0.module">
+            <sha256 value="788af67a5abfb0d9ca19926455447863c36e84329829b252ad97cf980690652f" />
+         </artifact>
+         <artifact name="fabrication-0.1.0-sources.jar">
+            <sha256 value="fdbedcccf8b0142b5aba8dd3f2a01b0a879cff83217bb0c57090a71e1c508d51" />
+         </artifact>
+      </component>
+      <component group="io.github.app-builder-craft" name="regles-lint" version="0.1.0">
+         <artifact name="regles-lint-0.1.0.jar">
+            <sha256 value="e41001081ffea8f724f11779945b17e4658439663af5a78cfe907f0a6cfce6ec" />
+         </artifact>
+         <artifact name="regles-lint-0.1.0.module">
+            <sha256 value="8c3b23682c6469ecbe6a9bddd62c6e74cce39fb812843dcaf36c0b7d5df9dda5" />
+         </artifact>
+         <artifact name="regles-lint-0.1.0-sources.jar">
+            <sha256 value="2bd10dd23a49a34790dee0b1104bad67b4d95bf49a7c5a6dafa48d0b52e04ed6" />
+         </artifact>
+      </component>
+      <component group="io.github.app-builder-craft.fabrication" name="io.github.app-builder-craft.fabrication.gradle.plugin" version="0.1.0">
+         <artifact name="ivy-0.1.0.xml">
+            <sha256 value="f71aedbcf8c3649e925e2165f484d022b38bbac9dd6e5a968a042a01d0515f12" />
+         </artifact>
+      </component>
+   </components>
+</verification-metadata>

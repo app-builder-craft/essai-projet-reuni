@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc/studio/app",
+    "types": ["@angular/localize"],
+    "paths": {
+      "@socle/*": ["../../libs/*-socle/src/index.ts"],
+      "@interface/*": ["../../libs/*-interface/src/index.ts"],
+      "@socle-coque/studio": ["../../libs/studio-socle/src/coque.ts"],
+      "@socle-client/studio/*": ["../../libs/studio-socle/src/client/*"]
+    },
+    "rootDir": "../.."
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"]
+}

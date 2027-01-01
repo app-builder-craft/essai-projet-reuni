@@ -1,0 +1,60 @@
+{
+  "annonce-17": {
+    "surface": "annonce",
+    "actions": {},
+    "valeurs": [],
+    "client": "nord",
+    "depuis": 17,
+    "droit": true
+  },
+  "annonce-18": {
+    "surface": "annonce",
+    "actions": {},
+    "valeurs": [],
+    "client": "nord",
+    "depuis": 18,
+    "droit": true
+  },
+  "ardoise-18": {
+    "surface": "ardoise",
+    "actions": {},
+    "valeurs": [],
+    "client": "sud",
+    "depuis": 18,
+    "droit": false
+  },
+  "reservation-lecture-18": {
+    "surface": "reservation",
+    "actions": {},
+    "valeurs": [],
+    "client": "nord",
+    "depuis": 18,
+    "droit": false
+  },
+  "reservation-18": {
+    "surface": "reservation",
+    "actions": {
+      "reserver": {
+        "source": "envoyer",
+        "champs": [
+          "creneau"
+        ]
+      }
+    },
+    "valeurs": [
+      "creneau",
+      "etat"
+    ],
+    "client": "nord",
+    "depuis": 18,
+    "droit": true
+  },
+  "annonce-image-20": {
+    "surface": "annonce",
+    "actions": {},
+    "valeurs": [],
+    "client": "nord",
+    "depuis": 20,
+    "droit": true
+  }
+}

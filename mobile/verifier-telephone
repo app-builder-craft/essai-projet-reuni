@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+./gradlew :interface:connectedDebugAndroidTest --console=plain --no-daemon "$@"
+find interface/build/outputs/androidTest-results/connected/debug -name 'logcat-*.txt' \
+    -exec sed -n 's/.* AtelierEssais: //p' {} + 2>/dev/null | sort -u || true

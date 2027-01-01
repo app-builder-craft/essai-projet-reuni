@@ -1,0 +1,29 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noPropertyAccessFromIndexSignature": true,
+    "isolatedModules": true,
+    "emitDecoratorMetadata": false,
+    "paths": {
+      "@socle/*": ["../../libs/*-socle/src/index.ts"],
+      "@interface/*": ["../../libs/*-interface/src/index.ts"],
+      "@socle-coque/studio": ["../../libs/studio-socle/src/coque.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "include": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}

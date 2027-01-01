@@ -1,0 +1,99 @@
+:host {
+    display: block;
+    min-inline-size: 0;
+}
+header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(3 * var(--socle-spacing-base));
+    padding: calc(4 * var(--socle-spacing-base));
+    border-block-end: 1px solid var(--socle-color-outline-variant);
+}
+header button {
+    min-block-size: var(--socle-control-height);
+    padding: calc(2 * var(--socle-spacing-base))
+        calc(3 * var(--socle-spacing-base));
+}
+.cadre-apparence {
+    position: relative;
+    margin-inline-start: auto;
+}
+.cadre-apparence button {
+    display: grid;
+    place-items: center;
+    inline-size: var(--socle-control-height);
+    padding: 0;
+    border: 0;
+    border-radius: var(--socle-shape-corner-small);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+.cadre-apparence button[aria-expanded='true'] {
+    background: var(--socle-color-surface-container-high);
+}
+.cadre-icone {
+    box-sizing: border-box;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border: 2px solid;
+    border-inline-end-width: 0.625rem;
+    border-radius: var(--socle-shape-corner-full);
+}
+.cadre-panneau {
+    position: absolute;
+    inset-inline-end: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: calc(100vw - calc(10 * var(--socle-spacing-base)));
+    padding: calc(4 * var(--socle-spacing-base));
+    border: 1px solid var(--socle-color-outline-variant);
+    border-radius: var(--socle-shape-corner-medium);
+    box-shadow: var(--socle-elevation-level3);
+    background: var(--socle-color-surface-container-low);
+    color: var(--socle-color-on-surface);
+    overflow-wrap: anywhere;
+}
+.cadre-panneau fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.cadre-panneau legend {
+    padding: 0;
+    margin-block-end: calc(2 * var(--socle-spacing-base));
+    color: var(--socle-color-on-surface-variant);
+}
+.cadre-espacement {
+    display: none;
+}
+@media (min-width: 48rem) and (pointer: fine) {
+    .cadre-panneau .cadre-espacement {
+        display: block;
+        margin-block-start: calc(4 * var(--socle-spacing-base));
+    }
+}
+.cadre-panneau label {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(2 * var(--socle-spacing-base));
+    min-block-size: var(--socle-control-height);
+    padding-inline: calc(2 * var(--socle-spacing-base));
+    cursor: pointer;
+}
+.cadre-panneau input {
+    margin: 0;
+    accent-color: var(--socle-color-primary);
+}
+.cadre-panneau input:checked + span {
+    font-weight: var(--socle-font-weight-bold);
+    color: var(--socle-color-primary);
+}
+.cadre-langues {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(3 * var(--socle-spacing-base));
+}

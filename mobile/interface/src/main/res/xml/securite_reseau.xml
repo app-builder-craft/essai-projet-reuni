@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Le debug avec adresse locale référence securite_reseau_locale à la place. -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedResources">
+    <base-config cleartextTrafficPermitted="false" />
+    <!-- Android 17 autorise implicitement le HTTP localhost sans règle explicite. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

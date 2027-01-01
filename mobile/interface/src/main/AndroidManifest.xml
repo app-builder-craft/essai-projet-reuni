@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/exclusions_sauvegarde"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/icone_provisoire"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="${reseau}"
+        android:theme="@style/Theme.Coque">
+
+        <activity
+            android:name=".ActivitePrincipale"
+            android:exported="true"
+            android:theme="@style/Theme.Coque.Demarrage">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
