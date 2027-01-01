@@ -40,6 +40,7 @@ type listeCreneaux struct {
 
 type Demande struct {
 	Reference string `json:"creneau" minLength:"1"`
+	Libelle   string `json:"libelle,omitempty" doc:"Libellé facultatif du scénario d’essai."`
 }
 
 type Reservation struct {
